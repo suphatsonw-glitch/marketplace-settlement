@@ -156,6 +156,35 @@ dialog h2{font-size:18px;font-weight:800;color:var(--df-green);margin-bottom:6px
   .rt thead{display:table-header-group}
 }
 .tb-home{flex:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;display:grid;place-items:center;text-decoration:none;transition:background .15s,transform .1s}.tb-home:active{background:rgba(255,255,255,.3);transform:scale(.94)}@media(max-width:380px){.topbar .tb-logo{display:none}}
+
+/* ===== เครื่องมือช่วยกระทบยอด / ช่วยเหลือ / AI ===== */
+.fbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f4f8f5;border:1.5px dashed #9cc7ab;border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
+dialog.big{width:min(1000px,96vw);max-height:94vh;padding:0;overflow:hidden}
+dialog.big[open]{display:flex;flex-direction:column}
+dialog.big .dhead{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border2)}
+dialog.big .dhead h2{margin:0;flex:1}
+dialog.big .dbody{flex:1;min-height:0;overflow:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch}
+.xbtn{min-height:40px;min-width:40px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-weight:800;font-size:16px}
+.zstep{border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:12px;background:#fcfefc}
+.zstep h3,#zOut h3{font-size:15px;font-weight:800;color:var(--df-green);margin:0 0 8px}
+#zOut h3{margin:18px 0 8px}#zOut h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+.zrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.zrow input[type=file]{flex:1;min-width:200px;min-height:44px;padding:7px;font-size:13.5px}
+.zrow .btn{min-height:44px}
+#zMsg{margin:0 0 12px;border-radius:var(--r);padding:10px 14px;background:var(--yellow-l);border:1px solid #ead38a;color:#6a4a00;font-weight:600;font-size:14px}
+#zMsg:empty{display:none}#zMsg.zbad{background:var(--red-l);border-color:#e8b4ad;color:#8a2a1d}
+.inv{border-color:var(--red)!important;background:#fff4f2!important}
+tr.hl-g td{background:#e3f5d7}tr.hl-o td{background:#ffe9cc}
+.empty{text-align:center;color:var(--muted);padding:14px}
+.rbanner{border-radius:var(--r);padding:10px 14px;font-weight:700;font-size:14.5px}
+.rbanner.good{background:var(--green-l);border:1px solid var(--green-m);color:var(--green-dk)}
+.rbanner.warn{background:var(--red-l);border:1px solid #e8b4ad;color:#8a2a1d}
+.alt{font-size:14px;margin:6px 0}
+#zOut details summary{cursor:pointer;font-weight:700;color:var(--green-dk);padding:6px 0}
+details.zpaste{margin-top:6px}details.zpaste summary{cursor:pointer;font-weight:700;color:var(--green-dk);font-size:14px}
+details.zpaste textarea{min-height:90px;margin-top:6px}
+#hdlg .hbody{max-height:70vh;overflow:auto;padding-right:4px;font-size:14.5px}
+#hdlg h3{font-size:15px;margin:14px 0 4px;color:var(--df-green)}#hdlg p,#hdlg li{margin:3px 0}#hdlg ol,#hdlg ul{padding-left:20px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -164,6 +193,7 @@ dialog h2{font-size:18px;font-weight:800;color:var(--df-green);margin-bottom:6px
     <a class="tb-home" href="https://suphatsonw-glitch.github.io/homepage/" aria-label="กลับหน้าโฮม" title="กลับหน้าโฮม">🏠</a>
     <div class="tb-logo" aria-hidden="true">🧾</div>
     <div class="tb-text"><div class="tb-title">Marketplace Settlement</div><div class="tb-sub">กระทบยอดเงินโอนกับยอดขาย SAP</div></div>
+    <button type="button" class="tb-home" id="helpBtn" aria-label="ช่วยเหลือ" title="ช่วยเหลือ">❓</button>
     <button type="button" class="tb-home" id="wipe" aria-label="ล้างข้อมูล" title="ล้างข้อมูล">🧹</button>
   </header>
   <main class="view">
@@ -180,6 +210,11 @@ dialog h2{font-size:18px;font-weight:800;color:var(--df-green);margin-bottom:6px
         <div class="field"><label for="by">ผู้จัดทำ</label><input type="text" id="by" autocomplete="off" placeholder="ชื่อผู้จัดทำ">
           <div class="chips" id="recent"></div></div>
       </div>
+    </section>
+
+    <section class="card" id="toolCard">
+      <h2><i>🧰</i>เครื่องมือช่วยกระทบยอด</h2>
+      <div id="toolBody"></div>
     </section>
 
     <section class="card">
@@ -240,6 +275,70 @@ dialog h2{font-size:18px;font-weight:800;color:var(--df-green);margin-bottom:6px
   <div class="dlgbar"><button class="btn btn-secondary" id="dlgNo">ยกเลิก</button><button class="btn btn-primary" id="dlgOk">นำเข้า</button></div>
 </dialog>
 
+
+<dialog id="hdlg">
+  <h2>❓ วิธีใช้งาน</h2>
+  <div class="hbody">
+    <h3>ขั้นตอนหลักของแอปนี้</h3>
+    <ol>
+      <li>เลือก <b>ช่องทางขาย</b> + ช่วงวันที่ + ชื่อผู้จัดทำ (การ์ดที่ 1)</li>
+      <li>กด <b>📥 นำเข้าจาก SAP</b> คัดลอกข้อมูลจาก SAP/Excel มาวาง (ต้องมีแถวหัวคอลัมน์) รายการที่ Canceled = Y จะถูกข้าม</li>
+      <li>ใส่ <b>เงินโอนเข้าบัญชีสุทธิ</b> และรายการหัก (ค่าธรรมเนียม ค่าขนส่ง ขาดส่ง เคลม อื่นๆ) → ดู <b>ส่วนต่างสะสม</b> ต้องเป็น 0.00 จึงจะตรง</li>
+      <li>กด <b>☁️ บันทึกลงชีต</b> / <b>📊 ส่งออก Excel</b> / <b>🖨 พิมพ์</b></li>
+    </ol>
+    <h3>🤖 Shopee — AI ช่วยกระทบยอด</h3>
+    <ol>
+      <li>เลือกช่องทาง <b>Shopee</b> แล้วกด “ให้ AI ช่วยกระทบยอด Shopee”</li>
+      <li>รูปที่ 1 = ตารางวันโอน + ยอด (ราคาสินค้า) · รูปที่ 2 = รายการขาย (วันที่ + ยอด) ที่เห็นสีไฮไลท์ → กด <b>AI อ่านรูป</b></li>
+      <li><b>ตรวจตัวเลขและสีไฮไลท์ในตารางเทียบกับรูปเสมอ</b> — AI อ่านพลาดได้ ช่องที่อ่านไม่ได้จะมีขอบแดงและระบบไม่เดาให้</li>
+      <li>กด <b>คำนวณจับคู่ยอด</b> → ได้ผล 5 ส่วน: สรุปรายวัน · แถวที่ต้องไฮไลท์ · รายการเหลือ · ทางเลือกอื่น · สรุปรวม</li>
+      <li>ไฮไลท์ใน Excel ตามเลขแถว (กดคัดลอกเลขแถวได้) แล้วเก็บรูปเดือนนี้ไว้เทียบ</li>
+    </ol>
+    <p><b>กติกาที่ระบบใช้:</b> ใช้เฉพาะแถวที่ไม่ไฮไลท์ · ห้ามใช้แถวซ้ำข้ามวัน · ห้ามใช้ยอดขายหลังวันโอน · ยอดต้องตรงทุกสตางค์ · คิดทุกวันโอนพร้อมกัน เลือกชุดที่ใกล้วันโอนและต่อเนื่องที่สุด · ถ้าครบไม่ได้จะบอกวันที่มีปัญหา + ยอดที่ขาด/เกิน</p>
+    <p><b>เพิ่มตัวเลขทีหลัง?</b> แก้ในตารางแล้วกดคำนวณใหม่ — คำนวณใหม่จากศูนย์ทุกครั้ง</p>
+    <p><b>โหมดตรวจ (ใช้เฉพาะแถวเขียว):</b> ถ้าคุณไฮไลท์เขียวด้วยมือไว้แล้ว ติ๊กโหมดนี้เพื่อให้ระบบลองจับคู่ด้วยแถวเขียวเท่านั้น ถ้าตรงครบ แปลว่าที่ทำมือไว้ถูกต้อง</p>
+    <p><b>ถ้า AI ใช้ไม่ได้</b> (โควตาหมด/ยังไม่ใส่ key): ใช้ช่อง “วางจาก Excel” หรือกรอกตารางเอง แล้วคำนวณได้เหมือนกัน</p>
+    <h3>🎵 TikTok — สูตร Excel</h3>
+    <ol>
+      <li>เลือกช่องทาง <b>TikTok</b> → กด <b>คัดลอกสูตร TikTok</b></li>
+      <li>เปิด Excel ไปที่ช่อง <b>B2</b> วาง (Ctrl+V) แล้วลากลงสุดแถว — สูตรจะดึงคอลัมน์ B ของ Sheet1 โดยจับคู่ค่าในช่อง A กับคอลัมน์ K ถ้าหาไม่เจอจะว่างเปล่า</li>
+    </ol>
+    <h3>อื่นๆ</h3>
+    <ul><li>🧹 ล้างข้อมูล = เริ่มงานรอบใหม่ · 🏠 = กลับหน้าโฮม</li><li>ข้อมูลในแอปเก็บในเครื่องนี้ จนกว่าจะกดบันทึกลงชีต</li></ul>
+  </div>
+  <div class="dlgbar"><button class="btn btn-primary" id="hClose">เข้าใจแล้ว</button></div>
+</dialog>
+
+<dialog id="adlg" class="big">
+  <div class="dhead"><h2>🤖 AI ช่วยกระทบยอด Shopee</h2><button class="xbtn" id="aClose" aria-label="ปิด">✕</button></div>
+  <div class="dbody">
+    <div id="zMsg" role="status"></div>
+    <div class="zstep">
+      <h3>ขั้นที่ 1 · ยอดโอน (รูปที่ 1: วันโอน + ราคาสินค้า)</h3>
+      <div class="zrow"><input type="file" id="fTg" accept="image/*" multiple><button class="btn btn-secondary" id="aiTg">🤖 AI อ่านรูป</button></div>
+      <div class="sub" id="fTgN"></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>วันที่โอน</th><th class="n">ยอด (บาท)</th><th></th></tr></thead><tbody id="tgBody"></tbody></table></div>
+      <div class="toolrow" style="margin-top:8px"><button class="btn btn-secondary" id="addTg">+ เพิ่มแถว</button></div>
+      <details class="zpaste"><summary>หรือวางจาก Excel (วันที่ + ยอด ต่อบรรทัด)</summary><textarea id="txTg" placeholder="23/11/2026&#9;526&#10;27/11/2026&#9;282"></textarea><button class="btn btn-secondary" id="pasteTg" style="margin-top:6px">เพิ่มจากข้อความ</button></details>
+    </div>
+    <div class="zstep">
+      <h3>ขั้นที่ 2 · รายการขาย (รูปที่ 2: วันที่ขาย + ยอด พร้อมสีไฮไลท์)</h3>
+      <div class="zrow"><input type="file" id="fSl" accept="image/*" multiple><button class="btn btn-secondary" id="aiSl">🤖 AI อ่านรูป</button></div>
+      <div class="sub" id="fSlN">แถวที่ไฮไลท์เขียว/ส้ม = ใช้ไปแล้ว/ตัดออก ระบบจะไม่นำมาใช้ · รายการยาวเลือกหลายรูปได้ (เรียงจากบนลงล่าง)</div>
+      <div class="tbl-wrap" style="max-height:340px;overflow:auto"><table class="tbl"><thead><tr><th>แถวที่</th><th>วันที่ขาย</th><th class="n">ยอด (บาท)</th><th>ไฮไลท์</th><th></th></tr></thead><tbody id="slBody"></tbody></table></div>
+      <div class="toolrow" style="margin-top:8px"><button class="btn btn-secondary" id="addSl">+ เพิ่มแถว</button></div>
+      <details class="zpaste"><summary>หรือวางจาก Excel (วันที่ + ยอด ต่อบรรทัด)</summary><textarea id="txSl" placeholder="16/11/2026&#9;486&#10;23/11/2026&#9;282"></textarea><button class="btn btn-secondary" id="pasteSl" style="margin-top:6px">เพิ่มจากข้อความ</button></details>
+    </div>
+    <div class="zstep">
+      <h3>ขั้นที่ 3 · คำนวณ</h3>
+      <div class="sub" id="zStat" style="margin-bottom:8px"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:10px"><input type="checkbox" id="zChk" style="width:20px;height:20px;min-height:0"> โหมดตรวจ: ใช้เฉพาะแถว 🟩 เขียว (เทียบกับที่ทำมือไว้)</label>
+      <div class="toolrow" style="margin:0"><button class="btn btn-primary" id="zGo" style="flex:1">🧮 คำนวณจับคู่ยอด</button><button class="btn btn-ghost" id="zClear">ล้างหน้านี้</button></div>
+    </div>
+    <div id="zOut"></div>
+  </div>
+</dialog>
+
 <script>
 // URL ชีตกลาง (Apps Script) — บันทึกการกระทบยอดลงแท็บ กระทบยอด / กระทบยอด_รายการ
 // โลโก้แพลตฟอร์มบนใบพิมพ์ (data URL ของรูป) — ถ้าไม่มีรูป จะแสดงชื่อแพลตฟอร์มแทน
@@ -249,7 +348,7 @@ const PLATFORM_LOGOS={
   'Line Shopping':'data:image/jpeg;base64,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',
   'TikTok':'data:image/jpeg;base64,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'
 };
-const SYNC_URL='https://script.google.com/macros/s/AKfycbwh61f39okKUMOiZYpbgBb0iKws6CJUnzuM2usHoIGxUGbNml35yA5iZj16ssUZ2WP_/exec';
+const SYNC_URL='https://script.google.com/macros/s/AKfycbyU8sZOaJCdX4W6XvjvlOvtDnZ2B0_wyFNLXbfoxD4J8FZ-6SmiWY6hvSV4yk5nqKBI/exec';
 const $=id=>document.getElementById(id);
 const fmt=n=>'฿'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -445,6 +544,397 @@ $('btnXlsx').onclick=()=>{
 };
 
 chips();render();
+
+/* ===== ตัวคำนวณจับคู่ยอด ===== */
+/* ตัวแก้การกระทบยอด (Subset Sum + Backtracking) — คำนวณจริงด้วยโค้ด ไม่ใช้ AI เดา
+   กติกา (จากพรอมต์ของผู้ใช้): ใช้เฉพาะรายการไม่ไฮไลท์ (หรือที่อนุญาต) · ห้ามใช้รายการซ้ำข้ามวัน ·
+   ห้ามใช้ยอดขายหลังวันที่โอน · ยอดต้องตรงทุกสตางค์ · คิดทุกวันพร้อมกัน · เลือกชุดที่ใกล้วันโอนและต่อเนื่องที่สุด ·
+   ถ้าครบไม่ได้ ให้หาชุดที่ตรงได้มากที่สุด แล้วบอกวันที่ขาด/เกิน */
+(function (root) {
+  'use strict'
+  const toC = (x) => Math.round(Number(x) * 100)
+  const dayNum = (iso) => { const p = String(iso).split('-').map(Number); return Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000) }
+  const isIso = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && !isNaN(dayNum(s))
+  const WINDOWS = [7, 14, 31, Infinity]
+  const DEF = { maxK: 10, nodeBudget: 600000, candKeep: 80, candHard: 6000, jointNodes: 400000, timeMs: 6000 }
+
+  function prepare(targets, sales) {
+    const bad = []
+    const items = sales.map((s, i) => {
+      if (!isIso(s.date) || !(Number(s.amt) > 0)) bad.push('รายการขายแถว ' + (s.row || i + 1) + ': วันที่หรือยอดไม่ถูกต้อง')
+      return { i: i, row: s.row || i + 1, date: s.date, dn: isIso(s.date) ? dayNum(s.date) : NaN, c: toC(s.amt), amt: Number(s.amt), hl: !!s.hl, allow: !!s.allow, ok: isIso(s.date) && Number(s.amt) > 0 && (!s.hl || !!s.allow) }
+    })
+    const ts = targets.map((t, k) => {
+      if (!isIso(t.date) || !(Number(t.amt) > 0)) bad.push('ยอดโอนบรรทัด ' + (k + 1) + ': วันที่หรือยอดไม่ถูกต้อง')
+      return { k: k, date: t.date, dn: isIso(t.date) ? dayNum(t.date) : NaN, c: toC(t.amt), amt: Number(t.amt) }
+    }).filter((t) => isIso(t.date) && t.c > 0)
+    return { items: items, ts: ts, bad: bad }
+  }
+
+  // ลำดับแถวของรายการที่ใช้ได้ (ไว้วัด "ความต่อเนื่อง": จำนวนรายการที่ข้ามไประหว่างรายการที่เลือก)
+  function okRank(items) {
+    const order = items.filter((x) => x.ok).sort((a, b) => a.row - b.row), rank = {}
+    order.forEach((x, n) => { rank[x.i] = n })
+    return rank
+  }
+  function candCost(idxs, t, items, rank) {
+    let age = 0; idxs.forEach((i) => { age += t.dn - items[i].dn })
+    const rs = idxs.map((i) => rank[i]).sort((a, b) => a - b); let jumps = 0
+    for (let n = 1; n < rs.length; n++) jumps += rs[n] - rs[n - 1] - 1
+    return age + jumps * 2 + idxs.length
+  }
+
+  function genCands(t, items, rank, W, o, deadline) {
+    const pool = items.filter((x) => x.ok && x.dn <= t.dn && t.dn - x.dn <= W && x.c <= t.c).sort((a, b) => (t.dn - a.dn) - (t.dn - b.dn) || a.row - b.row)
+    const suf = new Array(pool.length + 1).fill(0); for (let n = pool.length - 1; n >= 0; n--) suf[n] = suf[n + 1] + pool[n].c
+    const out = []; let nodes = 0, trunc = false, chosen = []
+    ;(function dfs(n, sum) {
+      if (trunc) return
+      if (sum === t.c) { out.push(chosen.slice()); if (out.length >= o.candHard) trunc = true; return }
+      if (n >= pool.length || chosen.length >= o.maxK || sum + suf[n] < t.c) return
+      if (++nodes > o.nodeBudget || ((nodes & 4095) === 0 && Date.now() > deadline)) { trunc = true; return }
+      const it = pool[n]
+      if (sum + it.c <= t.c) { chosen.push(it.i); dfs(n + 1, sum + it.c); chosen.pop() }
+      dfs(n + 1, sum)
+    })(0, 0)
+    const list = out.map((idxs) => ({ idxs: idxs, cost: candCost(idxs, t, items, rank) })).sort((a, b) => a.cost - b.cost)
+    return { list: list.slice(0, o.candKeep), total: out.length, trunc: trunc }
+  }
+
+  // เลือก 1 ชุดต่อวันโอน ห้ามใช้รายการซ้ำ — ตรงให้ได้มากที่สุด แล้วค่อยเลือกชุดที่ "ใกล้ + ต่อเนื่อง" ที่สุด
+  function joint(ts, cands, nItems, o, deadline) {
+    const order = ts.map((t, n) => n).sort((a, b) => cands[a].list.length - cands[b].list.length)
+    const used = new Array(nItems).fill(false), assign = new Array(ts.length).fill(-1)
+    let best = -1, sols = [], nodes = 0, stop = false
+    const KEEP = 3
+    const push = (m, cost) => {
+      if (m < best) return
+      if (m > best) { best = m; sols = [] }
+      const key = assign.map((c, n) => (c < 0 ? '-' : cands[n].list[c].idxs.slice().sort((x, y) => x - y).join('.'))).join('|')
+      if (sols.some((s) => s.key === key)) return
+      sols.push({ m: m, cost: cost, assign: assign.slice(), key: key }); sols.sort((a, b) => a.cost - b.cost); if (sols.length > KEEP) sols.pop()
+    }
+    ;(function dfs(pos, matched, cost) {
+      if (stop) return
+      if (++nodes > o.jointNodes || ((nodes & 1023) === 0 && Date.now() > deadline)) { stop = true; return }
+      const left = order.length - pos
+      if (matched + left < best) return
+      if (matched + left === best && sols.length >= KEEP && cost >= sols[sols.length - 1].cost) return
+      if (pos === order.length) { push(matched, cost); return }
+      const n = order[pos], L = cands[n].list
+      for (let c = 0; c < L.length; c++) {
+        const idxs = L[c].idxs; let clash = false
+        for (let q = 0; q < idxs.length; q++) if (used[idxs[q]]) { clash = true; break }
+        if (clash) continue
+        idxs.forEach((i) => { used[i] = true }); assign[n] = c
+        dfs(pos + 1, matched + 1, cost + L[c].cost)
+        idxs.forEach((i) => { used[i] = false }); assign[n] = -1
+        if (stop) return
+      }
+      dfs(pos + 1, matched, cost + 100000) // ข้ามวันนี้ (ตรงไม่ได้)
+    })(0, 0, 0)
+    return { best: best, sols: sols, stopped: stop }
+  }
+
+  // วันที่ตรงไม่ได้: หาผลรวมที่ใกล้ยอดเป้าหมายที่สุดจากรายการที่เหลือ (บอกยอดขาด/เกิน)
+  function nearest(t, items, usedSet) {
+    const pool = items.filter((x) => x.ok && !usedSet[x.i] && x.dn <= t.dn && t.dn - x.dn <= 31 && x.c <= t.c + 5000000).sort((a, b) => (t.dn - a.dn) - (t.dn - b.dn) || a.row - b.row).slice(0, 40)
+    if (!pool.length) return null
+    const maxC = Math.max.apply(null, pool.map((x) => x.c)), cap = t.c + maxC
+    let reach = new Map([[0, null]])
+    pool.forEach((it) => {
+      const add = []
+      reach.forEach((v, s) => { const ns = s + it.c; if (ns <= cap && !reach.has(ns)) add.push([ns, { prev: s, i: it.i }]) })
+      add.forEach((e) => { if (reach.size < 250000) reach.set(e[0], e[1]) })
+    })
+    let bs = null, bd = Infinity
+    reach.forEach((v, s) => { if (s === 0) return; const d = Math.abs(s - t.c); if (d < bd || (d === bd && s < bs)) { bd = d; bs = s } })
+    if (bs === null) return null
+    const idxs = []; let cur = bs; while (cur) { const e = reach.get(cur); idxs.push(e.i); cur = e.prev }
+    return { sum: bs, diff: bs - t.c, idxs: idxs.reverse() }
+  }
+
+  function solve(targets, sales, opt) {
+    const o = Object.assign({}, DEF, opt || {}), t0 = Date.now(), deadline = t0 + o.timeMs
+    const P = prepare(targets, sales), items = P.items, ts = P.ts.sort((a, b) => a.dn - b.dn || a.k - b.k)
+    const rank = okRank(items), notes = [], res = { bad: P.bad, notes: notes }
+    if (!ts.length) { res.empty = true; return res }
+    let overall = null
+    for (let w = 0; w < WINDOWS.length; w++) {
+      const W = WINDOWS[w], cands = ts.map((t) => genCands(t, items, rank, W, o, deadline))
+      const J = joint(ts, cands, items.length, o, deadline)
+      const rank2 = J.best * 1e6 - (J.sols[0] ? J.sols[0].cost : 0) - w
+      if (!overall || J.best > overall.J.best || (J.best === overall.J.best && w < overall.w && false)) overall = { J: J, cands: cands, W: W, w: w, trunc: cands.some((c) => c.trunc), stopped: J.stopped }
+      if (J.best === ts.length) { overall = { J: J, cands: cands, W: W, w: w, trunc: cands.some((c) => c.trunc), stopped: J.stopped }; break }
+      if (Date.now() > deadline) { notes.push('หมดเวลาคำนวณระหว่างขยายช่วงวันที่ — ผลที่แสดงคือชุดที่ดีที่สุดที่หาได้ทัน'); break }
+    }
+    const J = overall.J, sol = J.sols[0], usedSet = {}, rows = []
+    ts.forEach((t, n) => {
+      const c = sol ? sol.assign[n] : -1, cand = c >= 0 ? overall.cands[n].list[c] : null
+      if (cand) cand.idxs.forEach((i) => { usedSet[i] = t.k })
+      rows.push({ t: t, cand: cand, n: n })
+    })
+    rows.forEach((r) => {
+      if (r.cand) {
+        r.idxs = r.cand.idxs.slice().sort((a, b) => items[a].row - items[b].row)
+        r.sum = r.idxs.reduce((a, i) => a + items[i].c, 0)
+        // ชุดทางเลือก: ชุดอื่นของวันนี้ ที่ไม่ชนกับรายการที่วันอื่นใช้อยู่
+        const other = {}; Object.keys(usedSet).forEach((i) => { if (usedSet[i] !== r.t.k) other[i] = 1 })
+        const mine = r.cand.idxs.slice().sort((a, b) => a - b).join('.')
+        r.alts = overall.cands[r.n].list.filter((c) => c.idxs.slice().sort((a, b) => a - b).join('.') !== mine && !c.idxs.some((i) => other[i])).slice(0, 2)
+        r.ways = overall.cands[r.n].total
+      } else r.near = nearest(r.t, items, usedSet)
+    })
+    // ตรวจซ้ำ: ไม่มีรายการใดถูกใช้ 2 ครั้ง · ยอดตรงทุกสตางค์
+    const seen = {}; let dup = 0
+    rows.forEach((r) => { if (r.idxs) r.idxs.forEach((i) => { if (seen[i]) dup++; seen[i] = 1 }) })
+    const afterOnly = items.filter((x) => x.ok && !usedSet[x.i]).length
+    Object.assign(res, { rows: rows, items: items, used: usedSet, matched: J.best, total: ts.length, W: overall.W, dup: dup, remaining: items.filter((x) => x.ok && usedSet[x.i] === undefined), ignoredHl: items.filter((x) => x.hl && !x.allow), alts: J.sols.slice(1).map((sl) => ({ cost: sl.cost, m: sl.m, days: ts.map((t, n) => { const c = sl.assign[n]; return { t: t, idxs: c >= 0 ? overall.cands[n].list[c].idxs.slice().sort((x, y) => items[x].row - items[y].row) : null } }) })), altCount: J.sols.length, trunc: overall.trunc, stopped: overall.stopped, ms: Date.now() - t0, afterOnly: afterOnly })
+    if (overall.trunc) notes.push('ชุดตัวเลขที่เป็นไปได้มีมากเกินไป ระบบตัดการค้นหาตามเพดานที่ตั้งไว้ — ชุดที่แสดงยังตรงทุกสตางค์ แต่อาจมีชุดอื่นที่ไม่ได้แสดง')
+    if (overall.stopped) notes.push('การคำนวณรวมทุกวันหมดเวลา — ผลคือชุดที่ดีที่สุดที่หาได้ทัน')
+    return res
+  }
+
+  const api = { solve: solve, toC: toC, dayNum: dayNum, isIso: isIso }
+  if (typeof module !== 'undefined' && module.exports) module.exports = api
+  root.ReconSolver = api
+})(typeof window !== 'undefined' ? window : globalThis)
+
+
+/* =====================================================================
+   🧰 เครื่องมือช่วยกระทบยอด: Shopee (AI อ่านรูป + ตัวคำนวณจับคู่ยอด) · TikTok (คัดลอกสูตร) · ปุ่มช่วยเหลือ
+   หลักการ: AI ทำหน้าที่ "อ่านตัวเลขจากรูป" เท่านั้น → ผู้ใช้ตรวจ/แก้ในตาราง → จับคู่ยอดด้วยโค้ด (Subset Sum + Backtracking) ไม่ใช้ AI เดาตัวเลข
+   ===================================================================== */
+const TT_FORMULA='=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")';
+const pad2=n=>String(n).padStart(2,'0');
+const dmy=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(iso||'-')};
+const money=c=>(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const amtTxt=a=>Number(a).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+function defYear(){const m=/^(\d{4})/.exec($('d2').value||$('d1').value||'');return m?+m[1]:new Date().getFullYear()}
+function parseDate(v,yr){
+  v=String(v==null?'':v).trim();if(!v)return '';
+  let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v),y,mo,d;
+  if(m){y=+m[1];mo=+m[2];d=+m[3]}
+  else if((m=/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?/.exec(v))){d=+m[1];mo=+m[2];y=m[3]?+m[3]:yr;if(y<100)y+=2000}
+  else return '';
+  if(y>2400)y-=543;
+  if(mo<1||mo>12||d<1||d>31)return '';
+  const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCMonth()!==mo-1)return '';
+  return y+'-'+pad2(mo)+'-'+pad2(d);
+}
+function parseAmt(v){if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[,฿\s]/g,''));return isFinite(n)?Math.round(n*100)/100:null}
+
+// ---------- สถานะ ----------
+let Z={tg:[],sl:[],chk:false};
+try{Z=Object.assign(Z,JSON.parse(localStorage.getItem('ms_ai')||'{}'))}catch(e){}
+function zSave(){try{localStorage.setItem('ms_ai',JSON.stringify(Z))}catch(e){}}
+let LAST=null;
+
+// ---------- การ์ดเครื่องมือ (เปลี่ยนตามช่องทาง) ----------
+function tools(){
+  const ch=$('ch').value,b=$('toolBody');
+  if(ch==='Shopee')b.innerHTML='<p class="sub" style="margin:0 0 10px">ให้ AI อ่านรูป 2 รูปของเดือนนี้ (ตารางวันโอน + รายการขาย) แล้วหาว่าควรไฮไลท์รายการไหนในแต่ละวันโอน — ยอดต้องตรงทุกสตางค์</p><button class="btn btn-primary" id="openAi" style="width:100%">🤖 ให้ AI ช่วยกระทบยอด Shopee</button>';
+  else if(ch==='TikTok')b.innerHTML='<p class="sub" style="margin:0 0 10px">คัดลอกสูตรไปวางใน Excel (ช่อง B2 แล้วลากลงสุดแถว)</p><div class="fbox" id="fbox">'+esc(TT_FORMULA)+'</div><button class="btn btn-primary" id="copyTT" style="width:100%;margin-top:8px">📋 คัดลอกสูตร TikTok</button>';
+  else b.innerHTML='<p class="sub" style="margin:0">ช่องทางนี้ยังไม่มีเครื่องมือช่วย — เลือก <b>Shopee</b> (AI ช่วยกระทบยอด) หรือ <b>TikTok</b> (คัดลอกสูตร) ที่ช่องทางขายด้านบน</p>';
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='copyTT'){const ok=await copyText(TT_FORMULA);const o=t.textContent;t.textContent=ok?'✅ คัดลอกแล้ว — ไปวางใน Excel ได้เลย':'⚠️ คัดลอกไม่ได้ — กดค้างที่สูตรด้านบนแล้วเลือกคัดลอก';setTimeout(()=>{t.textContent=o},2600)}
+  if(t.id==='openAi')openAi();
+});
+$('ch').addEventListener('change',tools);tools();
+
+// ---------- ปุ่มช่วยเหลือ ----------
+$('helpBtn').onclick=()=>$('hdlg').showModal();
+$('hClose').onclick=()=>$('hdlg').close();
+
+// ---------- หน้าต่าง AI Shopee ----------
+function openAi(){zRender();$('adlg').showModal()}
+$('aClose').onclick=()=>$('adlg').close();
+const zmsg=(t,bad)=>{const m=$('zMsg');m.textContent=t||'';m.className=bad?'zbad':''};
+
+function zRender(){
+  $('zChk').checked=!!Z.chk;
+  $('tgBody').innerHTML=Z.tg.length?Z.tg.map((r,i)=>`<tr><td>${i+1}</td><td><input type="date" data-z="tg" data-i="${i}" data-k="date" value="${esc(r.date||'')}" class="${r.date?'':'inv'}"></td><td class="n"><input type="number" step="0.01" inputmode="decimal" data-z="tg" data-i="${i}" data-k="amt" value="${r.amt==null?'':r.amt}" class="${r.amt>0?'':'inv'}"></td><td><button class="del" data-zd="tg" data-i="${i}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">ยังไม่มีข้อมูล — ให้ AI อ่านรูป หรือกด “+ เพิ่มแถว”</td></tr>';
+  $('slBody').innerHTML=Z.sl.length?Z.sl.map((r,i)=>`<tr class="hl-${r.hl||'n'}"><td><input type="number" data-z="sl" data-i="${i}" data-k="row" value="${r.row==null?'':r.row}" style="min-width:64px"></td><td><input type="date" data-z="sl" data-i="${i}" data-k="date" value="${esc(r.date||'')}" class="${r.date?'':'inv'}"></td><td class="n"><input type="number" step="0.01" inputmode="decimal" data-z="sl" data-i="${i}" data-k="amt" value="${r.amt==null?'':r.amt}" class="${r.amt>0?'':'inv'}"></td><td><select data-z="sl" data-i="${i}" data-k="hl"><option value=""${!r.hl?' selected':''}>ไม่ไฮไลท์</option><option value="g"${r.hl==='g'?' selected':''}>🟩 เขียว</option><option value="o"${r.hl==='o'?' selected':''}>🟧 ส้ม</option></select></td><td><button class="del" data-zd="sl" data-i="${i}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">ยังไม่มีข้อมูล</td></tr>';
+  const free=Z.sl.filter(r=>!r.hl).length;
+  $('zStat').textContent='ยอดโอน '+Z.tg.length+' วัน · รายการขาย '+Z.sl.length+' แถว (ไม่ไฮไลท์ '+free+' · ไฮไลท์ '+(Z.sl.length-free)+')';
+  zSave();
+}
+$('adlg').addEventListener('input',e=>{
+  const t=e.target,z=t.dataset.z;if(!z)return;
+  const r=Z[z][+t.dataset.i],k=t.dataset.k;
+  if(k==='date')r.date=t.value;else if(k==='hl')r.hl=t.value;else if(k==='row')r.row=t.value===''?null:+t.value;else r.amt=t.value===''?null:parseAmt(t.value);
+  if(k==='hl'||k==='date'||k==='amt'){t.classList.toggle('inv',k==='date'?!r.date:k==='amt'?!(r.amt>0):false)}
+  if(k==='hl'){t.closest('tr').className='hl-'+(r.hl||'n')}
+  const free=Z.sl.filter(x=>!x.hl).length;$('zStat').textContent='ยอดโอน '+Z.tg.length+' วัน · รายการขาย '+Z.sl.length+' แถว (ไม่ไฮไลท์ '+free+' · ไฮไลท์ '+(Z.sl.length-free)+')';zSave();
+});
+$('adlg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.zd){Z[b.dataset.zd].splice(+b.dataset.i,1);zRender()}
+});
+$('zChk').onchange=()=>{Z.chk=$('zChk').checked;zSave()};
+$('addTg').onclick=()=>{Z.tg.push({date:'',amt:null});zRender()};
+$('addSl').onclick=()=>{const last=Z.sl[Z.sl.length-1];Z.sl.push({row:last&&last.row!=null?last.row+1:Z.sl.length+1,date:last?last.date:'',amt:null,hl:''});zRender()};
+let zArm=0;$('zClear').onclick=()=>{const b=$('zClear');if(!zArm){zArm=1;b.dataset.t=b.textContent;b.textContent='⚠️ แตะอีกครั้งเพื่อล้าง';setTimeout(()=>{if(zArm){zArm=0;b.textContent=b.dataset.t}},3000);return}zArm=0;b.textContent=b.dataset.t;Z.tg=[];Z.sl=[];LAST=null;$('zOut').innerHTML='';zRender();zmsg('ล้างข้อมูลในหน้านี้แล้ว')};
+
+// วางจาก Excel (ทางเลือกที่ไม่ต้องใช้ AI): 1 บรรทัด = วันที่ + ยอดเงิน
+function parsePaste(txt,yr,isSale){
+  const out=[];let n=0;
+  txt.split(/\r?\n/).forEach(line=>{
+    if(!line.trim())return;
+    const toks=line.split(/\t|\s{2,}|\s+/).map(s=>s.trim()).filter(Boolean);
+    let date='',amt=null,row=null;
+    const nums=[];
+    toks.forEach(tk=>{const d=!date&&parseDate(tk,yr);if(d&&/[\/.\-]/.test(tk)){date=d;return}const a=parseAmt(tk);if(a!=null&&/^[\d,]+(\.\d+)?$/.test(tk))nums.push(a)});
+    if(isSale&&nums.length>=2&&Number.isInteger(nums[0])&&nums[0]<5000){row=nums[0];amt=nums[nums.length-1]}else amt=nums.length?nums[nums.length-1]:null;
+    if(!date&&amt==null)return;
+    n++;out.push(isSale?{row:row!=null?row:n,date,amt,hl:''}:{date,amt});
+  });
+  return out;
+}
+$('pasteTg').onclick=()=>{const r=parsePaste($('txTg').value,defYear(),false);if(!r.length){zmsg('ไม่พบข้อมูล — แต่ละบรรทัดต้องมี วันที่ + ยอดเงิน เช่น 23/11/2026  526',1);return}Z.tg=Z.tg.concat(r);$('txTg').value='';zRender();zmsg('เพิ่มยอดโอน '+r.length+' วัน')};
+$('pasteSl').onclick=()=>{const r=parsePaste($('txSl').value,defYear(),true);if(!r.length){zmsg('ไม่พบข้อมูล — แต่ละบรรทัดต้องมี วันที่ + ยอดเงิน',1);return}Z.sl=Z.sl.concat(r);$('txSl').value='';zRender();zmsg('เพิ่มรายการขาย '+r.length+' แถว (ไฮไลท์ต้องเลือกเองในตาราง)')};
+
+// ---------- ให้ AI อ่านรูป ----------
+function fileToJpeg(f){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{const M=2400,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.92))};
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('เปิดรูปไม่ได้: '+f.name))};im.src=u;
+  });
+}
+const AI_SYS='คุณคือผู้ช่วยอ่านตารางจากภาพหน้าจอ Excel เพื่อทำบัญชี หน้าที่เดียวคือ "คัดลอกตัวเลขตามที่เห็น" ห้ามคำนวณ ห้ามเดา ห้ามปัดเศษ ห้ามเติมตัวเลขที่ไม่เห็น ถ้าอ่านไม่ชัดหรือไม่แน่ใจ ให้ใส่ null ในช่องนั้นและบอกไว้ใน notes ตอบเป็น JSON เท่านั้น';
+function aiPrompt(kind,yr){
+  const base='ปีที่ใช้เมื่อในรูปไม่มีปี: '+yr+' (ถ้าเป็นปี พ.ศ. ให้แปลงเป็น ค.ศ.) · วันที่ต้องตอบเป็นรูปแบบ YYYY-MM-DD · ตัวเลขเงินตอบเป็น number ไม่มีจุลภาค คงทศนิยมตามที่เห็น · เรียงตามลำดับในรูปจากบนลงล่าง ไม่ข้ามแถว\n';
+  if(kind==='tg')return base+'ภาพนี้คือตาราง "วันที่โอนเงิน" และ "ราคาสินค้า" (ยอดเป้าหมายของแต่ละวันโอน) ให้ดึงทุกแถวที่เป็นวันโอน+ยอดเงิน ตอบ JSON: {"transfers":[{"date":"YYYY-MM-DD หรือ null","amount":number หรือ null}],"notes":["ข้อสังเกต/จุดที่อ่านไม่ชัด"]}';
+  return base+'ภาพนี้คือรายการยอดขาย (วันที่ขาย + จำนวนเงิน) ให้ดึงทุกแถว พร้อมหมายเลขแถวที่เห็นในรูป (ถ้าไม่มีเลขแถวให้ใส่ null) และสีพื้นหลังของแถว/ช่องนั้น: "none" = ไม่มีสี/ขาว, "green" = เขียว, "orange" = ส้ม/เหลืองส้ม, "other" = สีอื่น ตอบ JSON: {"sales":[{"row":number หรือ null,"date":"YYYY-MM-DD หรือ null","amount":number หรือ null,"highlight":"none|green|orange|other"}],"notes":["ข้อสังเกต/จุดที่อ่านไม่ชัด"]}';
+}
+function pickJson(t){
+  t=String(t||'').replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();
+  try{return JSON.parse(t)}catch(e){}
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}
+  throw new Error('AI ตอบกลับรูปแบบที่อ่านไม่ได้ — ลองกดอ่านใหม่ หรือใช้ช่อง “วางจาก Excel”');
+}
+async function callAi(kind,files){
+  const media=[];for(let i=0;i<files.length;i++)media.push({data:await fileToJpeg(files[i]),label:'รูปที่ '+(i+1)+' จาก '+files.length});
+  const res=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ai',provider:'auto',json:true,system:AI_SYS,prompt:aiPrompt(kind,defYear()),media})});
+  const t=await res.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error(/<html/i.test(t)?'Apps Script ตอบกลับเป็นหน้าเว็บ — ตรวจการ Deploy (Anyone)':'ข้อมูลตอบกลับผิดรูปแบบ')}
+  if(!j.ok)throw new Error(j.message||j.error||'AI ใช้ไม่ได้');
+  return {obj:pickJson(j.data&&j.data.text),model:(j.data.provider||'')+' '+(j.data.model||'')};
+}
+async function readImages(kind){
+  const inp=$(kind==='tg'?'fTg':'fSl'),files=Array.from(inp.files||[]);
+  if(!files.length){zmsg('ยังไม่ได้เลือกรูป'+(kind==='tg'?' (ตารางวันโอน)':' (รายการขาย)'),1);return}
+  if(!SYNC_URL){zmsg('ยังไม่ได้ตั้งค่า URL ชีตกลาง',1);return}
+  const btn=$(kind==='tg'?'aiTg':'aiSl');btn.disabled=true;const o=btn.textContent;btn.textContent='⏳ AI กำลังอ่านรูป…';zmsg('AI กำลังอ่านรูป อาจใช้เวลา 10–40 วินาที…');
+  try{
+    const {obj,model}=await callAi(kind,files),yr=defYear(),notes=(obj.notes||[]).filter(Boolean).map(String);
+    if(kind==='tg'){
+      const rows=(obj.transfers||[]).map(x=>({date:parseDate(x.date,yr),amt:parseAmt(x.amount)}));
+      if(!rows.length)throw new Error('AI ไม่พบแถวยอดโอนในรูป');
+      Z.tg=rows;
+    }else{
+      const rows=(obj.sales||[]).map((x,i)=>({row:x.row==null?i+1:+x.row,date:parseDate(x.date,yr),amt:parseAmt(x.amount),hl:/green|เขียว/i.test(x.highlight||'')?'g':/orange|ส้ม/i.test(x.highlight||'')?'o':/other/i.test(x.highlight||'')?'o':''}));
+      if(!rows.length)throw new Error('AI ไม่พบรายการขายในรูป');
+      Z.sl=rows;
+    }
+    zRender();
+    const bad=(kind==='tg'?Z.tg:Z.sl).filter(r=>!r.date||!(r.amt>0)).length;
+    zmsg('✅ อ่านแล้ว '+(kind==='tg'?Z.tg.length+' วันโอน':Z.sl.length+' แถว')+' ('+model.trim()+')'+(bad?' · ⚠️ มี '+bad+' ช่องที่อ่านไม่ได้ (ขอบแดง) — กรอกให้ครบก่อนคำนวณ':' · กรุณาตรวจตัวเลข/สีไฮไลท์เทียบกับรูปก่อนกดคำนวณ')+(notes.length?' · AI แจ้ง: '+notes.slice(0,3).join(' / '):''),bad>0);
+  }catch(e){zmsg('⚠️ '+(navigator.onLine===false?'ไม่มีอินเทอร์เน็ต':e.message)+' — หรือกรอก/วางข้อมูลเองด้านล่างได้',1)}
+  btn.disabled=false;btn.textContent=o;
+}
+$('aiTg').onclick=()=>readImages('tg');$('aiSl').onclick=()=>readImages('sl');
+['fTg','fSl'].forEach(id=>$(id).onchange=()=>{const n=$(id).files.length;$(id+'N').textContent=n?'เลือกแล้ว '+n+' รูป':''});
+
+// ---------- คำนวณ ----------
+function runSolve(){
+  const bad=[];
+  Z.tg.forEach((r,i)=>{if(!r.date||!(r.amt>0))bad.push('ยอดโอนแถว '+(i+1))});
+  Z.sl.forEach((r,i)=>{if(!r.date||!(r.amt>0))bad.push('รายการขายลำดับ '+(i+1)+(r.row!=null?' (แถว '+r.row+')':''))});
+  if(!Z.tg.length){zmsg('ยังไม่มียอดโอน (รูปที่ 1)',1);return}
+  if(!Z.sl.length){zmsg('ยังไม่มีรายการขาย (รูปที่ 2)',1);return}
+  if(bad.length){zmsg('⚠️ ข้อมูลที่อ่านไม่ได้/ว่าง (ขอบแดง) ต้องแก้ก่อน ระบบไม่เดาให้: '+bad.slice(0,8).join(', ')+(bad.length>8?' …อีก '+(bad.length-8):''),1);return}
+  const chk=!!Z.chk;
+  if(chk&&!Z.sl.some(r=>r.hl==='g')){zmsg('โหมดตรวจต้องมีรายการสีเขียวอย่างน้อย 1 แถว',1);return}
+  const sales=Z.sl.map((r,i)=>({row:r.row!=null?r.row:i+1,date:r.date,amt:r.amt,hl:chk?r.hl!=='g':!!r.hl,color:r.hl||''}));
+  const btn=$('zGo');btn.disabled=true;zmsg('กำลังคำนวณ…');
+  setTimeout(()=>{
+    try{const r=ReconSolver.solve(Z.tg.map(x=>({date:x.date,amt:x.amt})),sales);LAST={r:r,chk:chk,sales:sales};showResult(r,chk);zmsg(r.matched===r.total?'✅ จับคู่ครบทุกวันโอนแล้ว — โปรดตรวจเทียบรายการจริงก่อนไฮไลท์':'⚠️ จับคู่ได้ '+r.matched+' จาก '+r.total+' วัน — ดูสาเหตุในผลลัพธ์',r.matched!==r.total)}
+    catch(e){zmsg('คำนวณผิดพลาด: '+e.message,1)}
+    btn.disabled=false;
+  },30);
+}
+$('zGo').onclick=runSolve;
+const listRows=(r,idxs)=>idxs.map(i=>'#'+r.items[i].row+' ('+amtTxt(r.items[i].amt)+')').join(' + ');
+function showResult(r,chk){
+  const all=r.matched===r.total,T=r.rows;
+  const sumT=T.reduce((a,x)=>a+x.t.c,0),sumU=T.reduce((a,x)=>a+(x.sum||0),0);
+  let h='';
+  h+=`<div class="rbanner ${all?'good':'warn'}">${all?'✅ จับคู่ได้ครบ '+r.total+' วันโอน ยอดตรงทุกสตางค์ · ไม่ใช้รายการซ้ำ':'⚠️ จับคู่ได้ '+r.matched+' จาก '+r.total+' วันโอน — ยังไม่ครบ ไม่ควรถือว่ากระทบยอดสำเร็จ'}${chk?'<br><small>โหมดตรวจ: ใช้เฉพาะแถวสีเขียวเป็นกลุ่มตัวเลือก</small>':''}</div>`;
+  if(r.W!==Infinity&&r.W>7)h+=`<p class="sub">หมายเหตุ: ต้องขยายช่วงขายย้อนหลังเป็น ${r.W} วันก่อนวันโอน จึงจับคู่ได้ — ตรวจความสมเหตุสมผลของวันที่ให้ดี</p>`;
+  if(r.W===Infinity)h+=`<p class="sub" style="color:var(--red)">หมายเหตุ: ต้องใช้รายการขายเก่ากว่า 31 วันก่อนวันโอน — ผิดปกติ ควรตรวจสอบรูป/ตัวเลขอีกครั้ง</p>`;
+  r.notes.forEach(n=>{h+=`<p class="sub">ℹ️ ${esc(n)}</p>`});
+  // 1
+  h+='<h3>1) สรุปรายวันโอน</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>วันโอน</th><th class="n">ยอดเป้าหมาย</th><th>สูตร (แถว → ยอด)</th><th class="n">รวมที่คำนวณ</th><th class="n">ส่วนต่าง</th><th>สถานะ</th></tr></thead><tbody>';
+  T.forEach(x=>{
+    if(x.cand)h+=`<tr><td>${dmy(x.t.date)}</td><td class="n">${money(x.t.c)}</td><td style="white-space:normal">${esc(listRows(r,x.idxs))}</td><td class="n">${money(x.sum)}</td><td class="n ok">0.00</td><td class="ok">✅ ตรง${x.ways>1?' <small>(เป็นไปได้ '+x.ways+(x.ways>=6000?'+':'')+' ชุด)</small>':''}</td></tr>`;
+    else{const nr=x.near;h+=`<tr><td>${dmy(x.t.date)}</td><td class="n">${money(x.t.c)}</td><td style="white-space:normal">${nr?'ใกล้สุด: '+esc(listRows(r,nr.idxs)):'—'}</td><td class="n">${nr?money(nr.sum):'-'}</td><td class="n bad">${nr?(nr.diff>0?'+':'')+money(nr.diff):'-'}</td><td class="bad">❌ จับคู่ไม่ได้${nr?(nr.diff<0?'<br><small>ขาดอีก '+money(-nr.diff)+' บาท</small>':'<br><small>เกินมา '+money(nr.diff)+' บาท</small>'):''}</td></tr>`}
+  });
+  h+='</tbody></table></div>';
+  if(!all){
+    const miss=T.filter(x=>!x.cand);
+    h+='<div class="rbanner warn" style="margin-top:8px"><b>วันที่มีปัญหา:</b> '+miss.map(x=>dmy(x.t.date)+' (เป้า '+money(x.t.c)+(x.near?(x.near.diff<0?' · ขาดอย่างน้อย '+money(-x.near.diff):' · เกิน '+money(x.near.diff)):'')+')').join(' · ')+'<br><small>เป็นไปได้ว่าอ่านตัวเลข/วันที่จากรูปผิด, มีรายการขายไม่ครบในรูป, หรือมีแถวที่ไฮไลท์ไว้ผิด — ตรวจตัวเลขในตารางด้านบนแล้วกดคำนวณใหม่ (ระบบคำนวณใหม่จากศูนย์ทุกครั้ง)</small></div>';
+  }
+  // 2
+  const pick=[];T.forEach(x=>{if(x.idxs)x.idxs.forEach(i=>pick.push({i:i,t:x.t}))});pick.sort((a,b)=>r.items[a.i].row-r.items[b.i].row);
+  h+='<h3>2) รายการที่ต้องไฮไลท์ใน Excel <small>(เรียงตามลำดับในไฟล์จากบนลงล่าง)</small></h3>';
+  if(pick.length){
+    h+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>แถวที่</th><th>วันที่ขาย</th><th class="n">ยอด</th><th>จับคู่กับวันโอน</th></tr></thead><tbody>'+pick.map(p=>`<tr><td><b>${r.items[p.i].row}</b></td><td>${dmy(r.items[p.i].date)}</td><td class="n">${money(r.items[p.i].c)}</td><td>${dmy(p.t.date)}</td></tr>`).join('')+'</tbody></table></div>';
+    h+='<div class="toolrow" style="margin-top:8px"><button class="btn btn-secondary" id="zCopyRows">📋 คัดลอกเลขแถว</button><button class="btn btn-secondary" id="zCopyTbl">📋 คัดลอกตาราง (วางใน Excel)</button></div>';
+  }else h+='<p class="sub">ไม่มีรายการที่จับคู่ได้</p>';
+  // 3
+  const rem=r.remaining;
+  h+=`<h3>3) รายการที่เหลือ / ยังไม่ได้กระทบ <small>(ไม่ไฮไลท์ และไม่ถูกเลือก: ${rem.length} แถว รวม ${money(rem.reduce((a,x)=>a+x.c,0))})</small></h3>`;
+  h+=rem.length?'<details><summary>ดูรายการ</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>แถวที่</th><th>วันที่ขาย</th><th class="n">ยอด</th></tr></thead><tbody>'+rem.map(x=>`<tr><td>${x.row}</td><td>${dmy(x.date)}</td><td class="n">${money(x.c)}</td></tr>`).join('')+'</tbody></table></div></details>':'<p class="sub">ไม่เหลือรายการ</p>';
+  // 4
+  h+='<h3>4) สูตรทางเลือกที่เป็นไปได้ <small>(เรียงจากสมเหตุสมผลที่สุดก่อน)</small></h3>';
+  let any=0;
+  T.forEach(x=>{if(x.alts&&x.alts.length){any=1;h+=`<p class="alt"><b>${dmy(x.t.date)}</b> (${money(x.t.c)}):`+x.alts.map((a,n)=>`<br>ทางเลือก ${n+1}: ${esc(listRows(r,a.idxs))}`).join('')+'</p>'}});
+  if(r.alts.length){
+    const mine=T.map(x=>x.idxs?x.idxs.join('.'):'');
+    r.alts.forEach((sl,n)=>{
+      const diff=sl.days.filter((d,k)=>(d.idxs?d.idxs.join('.'):'')!==mine[k]);
+      if(!diff.length||sl.m<r.matched)return;
+      any=1;h+=`<p class="alt"><b>ชุดรวมทุกวันที่ ${n+2}</b> (ตรงทุกสตางค์เท่ากัน · เปลี่ยนเฉพาะวันที่ต่างจากชุดหลัก):`+diff.map(d=>`<br>${dmy(d.t.date)} → ${d.idxs?esc(listRows(r,d.idxs)):'จับคู่ไม่ได้'}`).join('')+'</p>';
+    });
+  }
+  if(!any)h+='<p class="sub">ไม่พบสูตรทางเลือกที่ใช้รายการไม่ชนกับชุดหลัก — ชุดที่แสดงน่าจะเป็นชุดเดียวที่เป็นไปได้ภายใต้เงื่อนไข</p>';
+  // 5
+  h+='<h3>5) สรุปรวม</h3><div class="tbl-wrap"><table class="tbl"><tbody>'+
+    `<tr><td>ยอดโอนรวมทุกวัน</td><td class="n">${money(sumT)}</td></tr>`+
+    `<tr><td>ยอดรวมของรายการที่เลือก</td><td class="n">${money(sumU)}</td></tr>`+
+    `<tr><td>ส่วนต่างรวม</td><td class="n ${sumT===sumU?'ok':'bad'}">${money(sumU-sumT)}</td></tr>`+
+    `<tr><td>จำนวนรายการที่เลือก</td><td class="n">${pick.length} แถว</td></tr>`+
+    `<tr><td>รายการที่ถูกใช้ซ้ำ</td><td class="n ${r.dup?'bad':'ok'}">${r.dup?r.dup+' (ผิดปกติ!)':'ไม่มี ✅'}</td></tr>`+
+    `<tr><td>แถวไฮไลท์ที่ถูกตัดออก (ไม่ใช้)</td><td class="n">${r.ignoredHl.length} แถว</td></tr>`+
+    '</tbody></table></div>';
+  h+='<p class="sub" style="margin-top:8px">⚠️ ผลนี้คือ “ความเป็นไปได้ทางคณิตศาสตร์” ที่ตรงตามกติกา ไม่ใช่การยืนยันจาก Shopee — ก่อนไฮไลท์จริง ให้ตรวจเทียบรายการในไฟล์ Excel อีกครั้ง'+(r.ms?' · คำนวณ '+r.ms+' ms':'')+'</p>';
+  $('zOut').innerHTML=h;$('zOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('adlg').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||!LAST)return;
+  const r=LAST.r;const pick=[];r.rows.forEach(x=>{if(x.idxs)x.idxs.forEach(i=>pick.push({i:i,t:x.t}))});pick.sort((a,b)=>r.items[a.i].row-r.items[b.i].row);
+  if(b.id==='zCopyRows'||b.id==='zCopyTbl'){
+    const txt=b.id==='zCopyRows'?pick.map(p=>r.items[p.i].row).join(', '):['แถวที่\tวันที่ขาย\tยอด\tวันโอน'].concat(pick.map(p=>[r.items[p.i].row,dmy(r.items[p.i].date),(r.items[p.i].c/100).toFixed(2),dmy(p.t.date)].join('\t'))).join('\n');
+    const ok=await copyText(txt),o=b.textContent;b.textContent=ok?'✅ คัดลอกแล้ว':'⚠️ คัดลอกไม่ได้';setTimeout(()=>{b.textContent=o},2000);
+  }
+});
 </script>
 </body>
 </html>
