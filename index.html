@@ -174,6 +174,7 @@ dialog.big .dbody{flex:1;min-height:0;overflow:auto;padding:14px 16px 20px;-webk
 #zMsg{margin:0 0 12px;border-radius:var(--r);padding:10px 14px;background:var(--yellow-l);border:1px solid #ead38a;color:#6a4a00;font-weight:600;font-size:14px}
 #zMsg:empty{display:none}#zMsg.zbad{background:var(--red-l);border-color:#e8b4ad;color:#8a2a1d}
 .inv{border-color:var(--red)!important;background:#fff4f2!important}
+#adlg .tbl td input{min-width:0}#adlg .tbl td input[type=date]{width:128px;padding:4px 6px}#adlg .tbl td input[type=number]{width:80px}#adlg .tbl td select{min-height:36px;width:104px;padding:4px 24px 4px 8px;background-position:right 8px center}
 tr.hl-g td{background:#e3f5d7}tr.hl-o td{background:#ffe9cc}
 .empty{text-align:center;color:var(--muted);padding:14px}
 .rbanner{border-radius:var(--r);padding:10px 14px;font-weight:700;font-size:14.5px}
@@ -193,6 +194,7 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
     <a class="tb-home" href="https://suphatsonw-glitch.github.io/homepage/" aria-label="กลับหน้าโฮม" title="กลับหน้าโฮม">🏠</a>
     <div class="tb-logo" aria-hidden="true">🧾</div>
     <div class="tb-text"><div class="tb-title">Marketplace Settlement</div><div class="tb-sub">กระทบยอดเงินโอนกับยอดขาย SAP</div></div>
+    <button type="button" class="tb-home" id="toolBtn" aria-label="เครื่องมือ" title="เครื่องมือ">🧰</button>
     <button type="button" class="tb-home" id="helpBtn" aria-label="ช่วยเหลือ" title="ช่วยเหลือ">❓</button>
     <button type="button" class="tb-home" id="wipe" aria-label="ล้างข้อมูล" title="ล้างข้อมูล">🧹</button>
   </header>
@@ -210,11 +212,6 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
         <div class="field"><label for="by">ผู้จัดทำ</label><input type="text" id="by" autocomplete="off" placeholder="ชื่อผู้จัดทำ">
           <div class="chips" id="recent"></div></div>
       </div>
-    </section>
-
-    <section class="card" id="toolCard">
-      <h2><i>🧰</i>เครื่องมือช่วยกระทบยอด</h2>
-      <div id="toolBody"></div>
     </section>
 
     <section class="card">
@@ -276,6 +273,22 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
 </dialog>
 
 
+
+<dialog id="tdlg">
+  <h2>🧰 เครื่องมือ</h2>
+  <div class="zstep">
+    <h3>🛍 Shopee · AI ช่วยกระทบยอด</h3>
+    <p class="sub" style="margin:0 0 10px">ให้ AI อ่านรูป 2 รูปของเดือนนี้ (ตารางวันโอน + รายการขาย) แล้วหาว่าควรไฮไลท์รายการไหนในแต่ละวันโอน ยอดต้องตรงทุกสตางค์</p>
+    <button class="btn btn-primary" id="openAi" style="width:100%">🤖 เปิดหน้า AI ช่วยกระทบยอด</button>
+  </div>
+  <div class="zstep">
+    <h3>🎵 TikTok · สูตร Excel</h3>
+    <p class="sub" style="margin:0 0 8px">คัดลอกแล้วไปวางใน Excel ช่อง B2 จากนั้นลากลงสุดแถว</p>
+    <div class="fbox" id="fbox">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")</div>
+    <button class="btn btn-primary" id="copyTT" style="width:100%;margin-top:8px">📋 คัดลอกสูตร TikTok</button>
+  </div>
+  <div class="dlgbar"><button class="btn btn-secondary" id="tClose">ปิด</button></div>
+</dialog>
 <dialog id="hdlg">
   <h2>❓ วิธีใช้งาน</h2>
   <div class="hbody">
@@ -288,7 +301,7 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
     </ol>
     <h3>🤖 Shopee — AI ช่วยกระทบยอด</h3>
     <ol>
-      <li>เลือกช่องทาง <b>Shopee</b> แล้วกด “ให้ AI ช่วยกระทบยอด Shopee”</li>
+      <li>กดปุ่ม <b>🧰</b> มุมขวาบน แล้วเลือก “เปิดหน้า AI ช่วยกระทบยอด”</li>
       <li>รูปที่ 1 = ตารางวันโอน + ยอด (ราคาสินค้า) · รูปที่ 2 = รายการขาย (วันที่ + ยอด) ที่เห็นสีไฮไลท์ → กด <b>AI อ่านรูป</b></li>
       <li><b>ตรวจตัวเลขและสีไฮไลท์ในตารางเทียบกับรูปเสมอ</b> — AI อ่านพลาดได้ ช่องที่อ่านไม่ได้จะมีขอบแดงและระบบไม่เดาให้</li>
       <li>กด <b>คำนวณจับคู่ยอด</b> → ได้ผล 5 ส่วน: สรุปรายวัน · แถวที่ต้องไฮไลท์ · รายการเหลือ · ทางเลือกอื่น · สรุปรวม</li>
@@ -300,7 +313,7 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
     <p><b>ถ้า AI ใช้ไม่ได้</b> (โควตาหมด/ยังไม่ใส่ key): ใช้ช่อง “วางจาก Excel” หรือกรอกตารางเอง แล้วคำนวณได้เหมือนกัน</p>
     <h3>🎵 TikTok — สูตร Excel</h3>
     <ol>
-      <li>เลือกช่องทาง <b>TikTok</b> → กด <b>คัดลอกสูตร TikTok</b></li>
+      <li>กดปุ่ม <b>🧰</b> มุมขวาบน → กด <b>คัดลอกสูตร TikTok</b></li>
       <li>เปิด Excel ไปที่ช่อง <b>B2</b> วาง (Ctrl+V) แล้วลากลงสุดแถว — สูตรจะดึงคอลัมน์ B ของ Sheet1 โดยจับคู่ค่าในช่อง A กับคอลัมน์ K ถ้าหาไม่เจอจะว่างเปล่า</li>
     </ol>
     <h3>อื่นๆ</h3>
@@ -730,13 +743,7 @@ try{Z=Object.assign(Z,JSON.parse(localStorage.getItem('ms_ai')||'{}'))}catch(e){
 function zSave(){try{localStorage.setItem('ms_ai',JSON.stringify(Z))}catch(e){}}
 let LAST=null;
 
-// ---------- การ์ดเครื่องมือ (เปลี่ยนตามช่องทาง) ----------
-function tools(){
-  const ch=$('ch').value,b=$('toolBody');
-  if(ch==='Shopee')b.innerHTML='<p class="sub" style="margin:0 0 10px">ให้ AI อ่านรูป 2 รูปของเดือนนี้ (ตารางวันโอน + รายการขาย) แล้วหาว่าควรไฮไลท์รายการไหนในแต่ละวันโอน — ยอดต้องตรงทุกสตางค์</p><button class="btn btn-primary" id="openAi" style="width:100%">🤖 ให้ AI ช่วยกระทบยอด Shopee</button>';
-  else if(ch==='TikTok')b.innerHTML='<p class="sub" style="margin:0 0 10px">คัดลอกสูตรไปวางใน Excel (ช่อง B2 แล้วลากลงสุดแถว)</p><div class="fbox" id="fbox">'+esc(TT_FORMULA)+'</div><button class="btn btn-primary" id="copyTT" style="width:100%;margin-top:8px">📋 คัดลอกสูตร TikTok</button>';
-  else b.innerHTML='<p class="sub" style="margin:0">ช่องทางนี้ยังไม่มีเครื่องมือช่วย — เลือก <b>Shopee</b> (AI ช่วยกระทบยอด) หรือ <b>TikTok</b> (คัดลอกสูตร) ที่ช่องทางขายด้านบน</p>';
-}
+// ---------- กล่องเครื่องมือ (ปุ่ม 🧰 บนแถบหัวแอป) ----------
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
@@ -746,14 +753,15 @@ document.addEventListener('click',async e=>{
   if(t.id==='copyTT'){const ok=await copyText(TT_FORMULA);const o=t.textContent;t.textContent=ok?'✅ คัดลอกแล้ว — ไปวางใน Excel ได้เลย':'⚠️ คัดลอกไม่ได้ — กดค้างที่สูตรด้านบนแล้วเลือกคัดลอก';setTimeout(()=>{t.textContent=o},2600)}
   if(t.id==='openAi')openAi();
 });
-$('ch').addEventListener('change',tools);tools();
+$('toolBtn').onclick=()=>$('tdlg').showModal();
+$('tClose').onclick=()=>$('tdlg').close();
 
 // ---------- ปุ่มช่วยเหลือ ----------
 $('helpBtn').onclick=()=>$('hdlg').showModal();
 $('hClose').onclick=()=>$('hdlg').close();
 
 // ---------- หน้าต่าง AI Shopee ----------
-function openAi(){zRender();$('adlg').showModal()}
+function openAi(){$('tdlg').close();zRender();$('adlg').showModal()}
 $('aClose').onclick=()=>$('adlg').close();
 const zmsg=(t,bad)=>{const m=$('zMsg');m.textContent=t||'';m.className=bad?'zbad':''};
 
