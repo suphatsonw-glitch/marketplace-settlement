@@ -184,6 +184,7 @@ tr.hl-g td{background:#e3f5d7}tr.hl-o td{background:#ffe9cc}
 #zOut details summary{cursor:pointer;font-weight:700;color:var(--green-dk);padding:6px 0}
 details.zpaste{margin-top:6px}details.zpaste summary{cursor:pointer;font-weight:700;color:var(--green-dk);font-size:14px}
 details.zpaste textarea{min-height:90px;margin-top:6px}
+#tdlg{max-height:92vh;overflow:auto}#tdlg .hw{padding-left:20px;margin:6px 0 0;font-size:14px}#tdlg .hw li{margin:5px 0}#tdlg code{background:#eef4ef;padding:1px 5px;border-radius:4px;font-size:13px}
 #hdlg .hbody{max-height:70vh;overflow:auto;padding-right:4px;font-size:14.5px}
 #hdlg h3{font-size:15px;margin:14px 0 4px;color:var(--df-green)}#hdlg p,#hdlg li{margin:3px 0}#hdlg ol,#hdlg ul{padding-left:20px;margin:4px 0}
 </style>
@@ -283,9 +284,33 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
   </div>
   <div class="zstep">
     <h3>🎵 TikTok · สูตร Excel</h3>
-    <p class="sub" style="margin:0 0 8px">คัดลอกแล้วไปวางใน Excel ช่อง B2 จากนั้นลากลงสุดแถว</p>
-    <div class="fbox" id="fbox">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")</div>
-    <button class="btn btn-primary" id="copyTT" style="width:100%;margin-top:8px">📋 คัดลอกสูตร TikTok</button>
+    <p class="sub" style="margin:0 0 6px"><b>สูตร 1</b> · ค้นหาใน Sheet1 อย่างเดียว</p>
+    <div class="fbox" id="fbox1">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")</div>
+    <button class="btn btn-primary cpF" data-src="fbox1" style="width:100%;margin-top:8px">📋 คัดลอกสูตร 1</button>
+    <details class="zpaste"><summary>วิธีใช้สูตร 1</summary>
+      <ol class="hw">
+        <li>วางสูตรในช่องผลลัพธ์ <b>แถวที่ 2</b> (แถวเดียวกับ A2) แล้วดับเบิลคลิกมุมขวาล่างของช่องเพื่อลากลงสุดแถว</li>
+        <li>สูตรเอาค่าในช่อง <b>A</b> ไปหาในคอลัมน์ <b>K</b> ของ <b>Sheet1</b> ถ้าเจอจะดึงค่าจากคอลัมน์ <b>B</b> ของแถวนั้นมาแสดง ถ้าไม่เจอปล่อยว่าง</li>
+        <li>ชื่อชีตต้องเป็น <code>Sheet1</code> พอดี ถ้าไฟล์ของคุณใช้ชื่ออื่น ให้เปลี่ยนคำว่า Sheet1 ในสูตรเป็นชื่อนั้น</li>
+      </ol>
+    </details>
+    <hr style="border:0;border-top:1px dashed var(--border);margin:14px 0">
+    <p class="sub" style="margin:0 0 6px"><b>สูตร 2</b> · ค้นหา Sheet1 ก่อน ถ้าไม่เจอให้ไปค้นต่อในหลายชีต (Excel 365)</p>
+    <div class="fbox" id="fbox2">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),XLOOKUP(A2,VSTACK(START:END!A2:A5000),VSTACK(START:END!C2:C5000),""))</div>
+    <button class="btn btn-primary cpF" data-src="fbox2" style="width:100%;margin-top:8px">📋 คัดลอกสูตร 2</button>
+    <details class="zpaste" open><summary>วิธีใช้สูตร 2</summary>
+      <ol class="hw">
+        <li><b>ต้องใช้ Excel 365 หรือ Excel 2024</b> (ต้องมีฟังก์ชัน VSTACK และ XLOOKUP) Excel รุ่นเก่าจะขึ้น <code>#NAME?</code> สูตรนี้เขียนสำหรับ Excel เท่านั้น</li>
+        <li><b>สร้างชีตว่าง 2 ชีตชื่อ <code>START</code> และ <code>END</code></b> พิมพ์ชื่อให้ตรงตัวอักษร (คลิกขวาที่แท็บชีต → Insert/Rename)</li>
+        <li><b>จัดลำดับแท็บ:</b> วาง <code>START</code> ไว้ซ้ายสุด แล้ววางชีตข้อมูลที่ต้องการค้นหาต่อจากนั้น และวาง <code>END</code> ไว้ขวาสุด ชีตที่อยู่ <b>ระหว่าง START กับ END</b> ทุกชีตจะถูกค้นหาให้เอง เพิ่มชีตใหม่ได้โดยลากไปวางระหว่างสองชีตนี้</li>
+        <li><b>ชีตที่วางสูตรต้องอยู่นอกช่วง START–END</b> (เช่นอยู่ก่อน START) ไม่เช่นนั้น Excel จะแจ้งว่าสูตรอ้างอิงวนกลับตัวเอง</li>
+        <li>ทุกชีตข้อมูลต้องมี <b>คอลัมน์ A = ค่าที่ใช้ค้นหา</b> และ <b>คอลัมน์ C = ค่าที่ต้องการดึง</b> ระบบค้นแถว 2 ถึง 5000 ถ้ามีมากกว่านั้น ให้เปลี่ยนเลข 5000 ในสูตร</li>
+        <li>วางสูตรในช่องผลลัพธ์ <b>แถวที่ 2</b> (แถวเดียวกับ A2) แล้วดับเบิลคลิกมุมขวาล่างเพื่อลากลงสุดแถว</li>
+        <li><b>ลำดับการค้นหา:</b> ① หาค่า A2 ในคอลัมน์ K ของ Sheet1 → ดึงคอลัมน์ B ② ถ้าไม่เจอ ค้นคอลัมน์ A ของทุกชีตระหว่าง START–END → ดึงคอลัมน์ C ③ ถ้ายังไม่เจอ ปล่อยว่าง</li>
+        <li><b>ถ้าขึ้นข้อความผิดปกติ:</b> <code>#NAME?</code> = Excel รุ่นเก่า · <code>#REF!</code> = ไม่มีชีต START หรือ END หรือพิมพ์ชื่อไม่ตรง · ช่องว่างหมดทุกแถว = ตรวจว่าค่าในช่อง A ตรงกับข้อมูลในชีต (ตัวเลขกับข้อความมีผลต่อการค้นหา)</li>
+      </ol>
+      <p class="sub" style="margin:6px 0 0">ลองกับไฟล์จริง 2–3 แถวก่อนลากทั้งคอลัมน์ ตรวจว่าค่าที่ได้ตรงกับที่คุณคาดไว้</p>
+    </details>
   </div>
   <div class="dlgbar"><button class="btn btn-secondary" id="tClose">ปิด</button></div>
 </dialog>
@@ -313,8 +338,9 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
     <p><b>ถ้า AI ใช้ไม่ได้</b> (โควตาหมด/ยังไม่ใส่ key): ใช้ช่อง “วางจาก Excel” หรือกรอกตารางเอง แล้วคำนวณได้เหมือนกัน</p>
     <h3>🎵 TikTok — สูตร Excel</h3>
     <ol>
-      <li>กดปุ่ม <b>🧰</b> มุมขวาบน → กด <b>คัดลอกสูตร TikTok</b></li>
-      <li>เปิด Excel ไปที่ช่อง <b>B2</b> วาง (Ctrl+V) แล้วลากลงสุดแถว — สูตรจะดึงคอลัมน์ B ของ Sheet1 โดยจับคู่ค่าในช่อง A กับคอลัมน์ K ถ้าหาไม่เจอจะว่างเปล่า</li>
+      <li>กดปุ่ม <b>🧰</b> มุมขวาบน → เลือก <b>สูตร 1</b> (ค้นหาใน Sheet1) หรือ <b>สูตร 2</b> (ค้น Sheet1 ก่อน แล้วค้นต่อในหลายชีต) → กดคัดลอก</li>
+      <li>วางในช่องผลลัพธ์ของ Excel แถวที่ 2 (แถวเดียวกับ A2) แล้วลากลงสุดแถว</li>
+      <li>สูตร 2 ต้องใช้ Excel 365 และต้องสร้างชีต <code>START</code> / <code>END</code> คั่นชีตข้อมูล — ขั้นตอนละเอียดอยู่ในหน้า 🧰 ใต้สูตร 2</li>
     </ol>
     <h3>อื่นๆ</h3>
     <ul><li>🧹 ล้างข้อมูล = เริ่มงานรอบใหม่ · 🏠 = กลับหน้าโฮม</li><li>ข้อมูลในแอปเก็บในเครื่องนี้ จนกว่าจะกดบันทึกลงชีต</li></ul>
@@ -718,7 +744,6 @@ chips();render();
    🧰 เครื่องมือช่วยกระทบยอด: Shopee (AI อ่านรูป + ตัวคำนวณจับคู่ยอด) · TikTok (คัดลอกสูตร) · ปุ่มช่วยเหลือ
    หลักการ: AI ทำหน้าที่ "อ่านตัวเลขจากรูป" เท่านั้น → ผู้ใช้ตรวจ/แก้ในตาราง → จับคู่ยอดด้วยโค้ด (Subset Sum + Backtracking) ไม่ใช้ AI เดาตัวเลข
    ===================================================================== */
-const TT_FORMULA='=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")';
 const pad2=n=>String(n).padStart(2,'0');
 const dmy=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(iso||'-')};
 const money=c=>(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -750,7 +775,7 @@ async function copyText(t){
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.id==='copyTT'){const ok=await copyText(TT_FORMULA);const o=t.textContent;t.textContent=ok?'✅ คัดลอกแล้ว — ไปวางใน Excel ได้เลย':'⚠️ คัดลอกไม่ได้ — กดค้างที่สูตรด้านบนแล้วเลือกคัดลอก';setTimeout(()=>{t.textContent=o},2600)}
+  if(t.classList.contains('cpF')){const src=$(t.dataset.src),ok=await copyText(src.textContent.trim());const o=t.dataset.o||t.textContent;t.dataset.o=o;t.textContent=ok?'✅ คัดลอกแล้ว — ไปวางใน Excel ได้เลย':'⚠️ คัดลอกไม่ได้ — กดค้างที่สูตรแล้วเลือกคัดลอก';setTimeout(()=>{t.textContent=o},2600)}
   if(t.id==='openAi')openAi();
 });
 $('toolBtn').onclick=()=>$('tdlg').showModal();
