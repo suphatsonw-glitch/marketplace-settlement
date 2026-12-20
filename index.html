@@ -157,34 +157,23 @@ dialog h2{font-size:18px;font-weight:800;color:var(--df-green);margin-bottom:6px
 }
 .tb-home{flex:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;display:grid;place-items:center;text-decoration:none;transition:background .15s,transform .1s}.tb-home:active{background:rgba(255,255,255,.3);transform:scale(.94)}@media(max-width:380px){.topbar .tb-logo{display:none}}
 
-/* ===== เครื่องมือช่วยกระทบยอด / ช่วยเหลือ / AI ===== */
+/* ===== เครื่องมือ / ช่วยเหลือ ===== */
 .fbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f4f8f5;border:1.5px dashed #9cc7ab;border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
-dialog.big{width:min(1000px,96vw);max-height:94vh;padding:0;overflow:hidden}
-dialog.big[open]{display:flex;flex-direction:column}
-dialog.big .dhead{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border2)}
-dialog.big .dhead h2{margin:0;flex:1}
-dialog.big .dbody{flex:1;min-height:0;overflow:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch}
-.xbtn{min-height:40px;min-width:40px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-weight:800;font-size:16px}
 .zstep{border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:12px;background:#fcfefc}
 .zstep h3,#zOut h3{font-size:15px;font-weight:800;color:var(--df-green);margin:0 0 8px}
-#zOut h3{margin:18px 0 8px}#zOut h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
-.zrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.zrow input[type=file]{flex:1;min-width:200px;min-height:44px;padding:7px;font-size:13.5px}
-.zrow .btn{min-height:44px}
-#zMsg{margin:0 0 12px;border-radius:var(--r);padding:10px 14px;background:var(--yellow-l);border:1px solid #ead38a;color:#6a4a00;font-weight:600;font-size:14px}
-#zMsg:empty{display:none}#zMsg.zbad{background:var(--red-l);border-color:#e8b4ad;color:#8a2a1d}
 .inv{border-color:var(--red)!important;background:#fff4f2!important}
-#adlg .tbl td input{min-width:0}#adlg .tbl td input[type=date]{width:128px;padding:4px 6px}#adlg .tbl td input[type=number]{width:80px}#adlg .tbl td select{min-height:36px;width:104px;padding:4px 24px 4px 8px;background-position:right 8px center}
 tr.hl-g td{background:#e3f5d7}tr.hl-o td{background:#ffe9cc}
 .empty{text-align:center;color:var(--muted);padding:14px}
 .rbanner{border-radius:var(--r);padding:10px 14px;font-weight:700;font-size:14.5px}
 .rbanner.good{background:var(--green-l);border:1px solid var(--green-m);color:var(--green-dk)}
 .rbanner.warn{background:var(--red-l);border:1px solid #e8b4ad;color:#8a2a1d}
 .alt{font-size:14px;margin:6px 0}
-#zOut details summary{cursor:pointer;font-weight:700;color:var(--green-dk);padding:6px 0}
 details.zpaste{margin-top:6px}details.zpaste summary{cursor:pointer;font-weight:700;color:var(--green-dk);font-size:14px}
 details.zpaste textarea{min-height:90px;margin-top:6px}
 #tdlg{max-height:92vh;overflow:auto}#tdlg .hw{padding-left:20px;margin:6px 0 0;font-size:14px}#tdlg .hw li{margin:5px 0}#tdlg code{background:#eef4ef;padding:1px 5px;border-radius:4px;font-size:13px}
+#ldlg{max-height:92vh;overflow:auto}#ldlg .lrow{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0}#ldlg .lrow .field{flex:1;min-width:130px}
+.hitem{border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin:8px 0;background:#fcfefc}.hitem b{color:var(--df-green)}.hitem .hs{font-size:13px;color:var(--muted);margin:3px 0}
+.hitem .ok{color:var(--green-dk);font-weight:700}.hitem .bad{color:#8a2a1d;font-weight:700}.hitem .hb{display:flex;gap:8px;margin-top:8px}.hitem .hb .btn{flex:1;min-height:42px}
 #hdlg .hbody{max-height:70vh;overflow:auto;padding-right:4px;font-size:14.5px}
 #hdlg h3{font-size:15px;margin:14px 0 4px;color:var(--df-green)}#hdlg p,#hdlg li{margin:3px 0}#hdlg ol,#hdlg ul{padding-left:20px;margin:4px 0}
 </style>
@@ -195,6 +184,7 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
     <a class="tb-home" href="https://suphatsonw-glitch.github.io/homepage/" aria-label="กลับหน้าโฮม" title="กลับหน้าโฮม">🏠</a>
     <div class="tb-logo" aria-hidden="true">🧾</div>
     <div class="tb-text"><div class="tb-title">Marketplace Settlement</div><div class="tb-sub">กระทบยอดเงินโอนกับยอดขาย SAP</div></div>
+    <button type="button" class="tb-home" id="histBtn" aria-label="ย้อนหลัง" title="ดึงรายการย้อนหลัง">📂</button>
     <button type="button" class="tb-home" id="toolBtn" aria-label="เครื่องมือ" title="เครื่องมือ">🧰</button>
     <button type="button" class="tb-home" id="helpBtn" aria-label="ช่วยเหลือ" title="ช่วยเหลือ">❓</button>
     <button type="button" class="tb-home" id="wipe" aria-label="ล้างข้อมูล" title="ล้างข้อมูล">🧹</button>
@@ -275,18 +265,59 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
 
 
 
+<dialog id="ldlg">
+  <h2>📂 ดึงรายการย้อนหลัง</h2>
+  <p class="sub">แสดงรายการที่เคยกด ☁️ บันทึกลงชีต — เลือกแล้วจะโหลดกลับมาในหน้าหลัก เพื่อดู แก้ไข หรือพิมพ์ใบกระทบยอดอีกครั้ง</p>
+  <div class="lrow">
+    <div class="field"><label for="lf">ตั้งแต่</label><input type="date" id="lf"></div>
+    <div class="field"><label for="lt">ถึง</label><input type="date" id="lt"></div>
+    <div class="field"><label for="lc">ช่องทางขาย</label><select id="lc"><option value="">ทั้งหมด</option><option>Shopee</option><option>Lazada</option><option>Line Shopping</option><option>TikTok</option></select></div>
+  </div>
+  <button class="btn btn-primary" id="lGo" style="width:100%">🔍 ค้นหา</button>
+  <div id="lMsg" class="sub" style="margin:8px 0"></div>
+  <div id="lList"></div>
+  <div class="dlgbar"><button class="btn btn-secondary" id="lClose">ปิด</button></div>
+</dialog>
+
 <dialog id="tdlg">
   <h2>🧰 เครื่องมือ</h2>
   <div class="zstep">
-    <h3>🛍 Shopee · AI ช่วยกระทบยอด</h3>
-    <p class="sub" style="margin:0 0 10px">ให้ AI อ่านรูป 2 รูปของเดือนนี้ (ตารางวันโอน + รายการขาย) แล้วหาว่าควรไฮไลท์รายการไหนในแต่ละวันโอน ยอดต้องตรงทุกสตางค์</p>
-    <button class="btn btn-primary" id="openAi" style="width:100%">🤖 เปิดหน้า AI ช่วยกระทบยอด</button>
+    <h3>🛍 Shopee · สูตร Excel ดึงข้อมูลจาก SAP</h3>
+    <div class="fbox" id="fbox1">=IF(Shopee!$A2="","",IFERROR(INDEX(SAP!A:A,MATCH(Shopee!$A2,SAP!$C:$C,0)),"ไม่พบข้อมูล"))</div>
+    <button class="btn btn-primary cpF" data-src="fbox1" style="width:100%;margin-top:8px">📋 คัดลอกสูตร Shopee</button>
+    <details class="zpaste"><summary>วิธีใช้</summary>
+      <ol class="hw">
+        <li><b>ไฟล์ Excel ต้องมี 2 ชีต</b> ชื่อ <code>Shopee</code> และ <code>SAP</code> พิมพ์ให้ตรงตัวอักษร (ถ้าไฟล์ของคุณใช้ชื่ออื่น ให้เปลี่ยนคำว่า Shopee / SAP ในสูตรให้ตรงกับชื่อชีต)</li>
+        <li>ชีต <b>Shopee</b>: คอลัมน์ <b>A</b> = ค่าที่ใช้ค้นหา (ข้อมูลเริ่มแถวที่ 2 ใต้หัวตาราง)</li>
+        <li>ชีต <b>SAP</b>: คอลัมน์ <b>C</b> = ค่าที่ต้องตรงกับคอลัมน์ A ของชีต Shopee · คอลัมน์ <b>A</b> = ค่าที่จะถูกดึงกลับมา</li>
+        <li>วางสูตรในช่องผลลัพธ์ <b>แถวที่ 2</b> (แถวเดียวกับ A2 ของชีต Shopee) แล้วดับเบิลคลิกที่มุมขวาล่างของช่อง เพื่อลากสูตรลงสุดแถว</li>
+        <li><b>ผลลัพธ์:</b> ถ้า A ของชีต Shopee ว่าง → ช่องว่าง · ถ้าหาใน SAP คอลัมน์ C ไม่เจอ → <code>ไม่พบข้อมูล</code> · ถ้าเจอ → ได้ค่าคอลัมน์ A ของแถวที่ตรงกันใน SAP</li>
+        <li><b>ถ้าขึ้น “ไม่พบข้อมูล” ทั้งที่น่าจะมี:</b> ตรวจว่ามีช่องว่างหน้า/หลังข้อความ และชนิดข้อมูลตรงกัน (เลขที่เป็นตัวเลขฝั่งหนึ่ง แต่เป็นข้อความอีกฝั่ง Excel จะมองว่าไม่ตรงกัน)</li>
+        <li>ใช้ได้กับ Excel ทุกรุ่น (ไม่ต้องใช้ XLOOKUP/VSTACK) · ลองกับ 2–3 แถวก่อนลากทั้งคอลัมน์</li>
+      </ol>
+    </details>
+  </div>
+  <div class="zstep">
+    <h3>🛒 Lazada · สูตร Excel ดึงข้อมูลจาก SAP</h3>
+    <div class="fbox" id="fbox_lz">=IF(Lazada!$A2="","",IFERROR(INDEX(SAP!A:A,MATCH(Lazada!$A2,SAP!$C:$C,0)),"ไม่พบข้อมูล"))</div>
+    <button class="btn btn-primary cpF" data-src="fbox_lz" style="width:100%;margin-top:8px">📋 คัดลอกสูตร Lazada</button>
+    <details class="zpaste"><summary>วิธีใช้</summary>
+      <ol class="hw">
+        <li><b>ไฟล์ Excel ต้องมี 2 ชีต</b> ชื่อ <code>Lazada</code> และ <code>SAP</code> พิมพ์ให้ตรงตัวอักษร (ถ้าไฟล์ของคุณใช้ชื่ออื่น ให้เปลี่ยนคำว่า Lazada / SAP ในสูตรให้ตรงกับชื่อชีต)</li>
+        <li>ชีต <b>Lazada</b>: คอลัมน์ <b>A</b> = ค่าที่ใช้ค้นหา (ข้อมูลเริ่มแถวที่ 2 ใต้หัวตาราง)</li>
+        <li>ชีต <b>SAP</b>: คอลัมน์ <b>C</b> = ค่าที่ต้องตรงกับคอลัมน์ A ของชีต Lazada · คอลัมน์ <b>A</b> = ค่าที่จะถูกดึงกลับมา</li>
+        <li>วางสูตรในช่องผลลัพธ์ <b>แถวที่ 2</b> (แถวเดียวกับ A2 ของชีต Lazada) แล้วดับเบิลคลิกที่มุมขวาล่างของช่อง เพื่อลากสูตรลงสุดแถว</li>
+        <li><b>ผลลัพธ์:</b> ถ้า A ของชีต Lazada ว่าง → ช่องว่าง · ถ้าหาใน SAP คอลัมน์ C ไม่เจอ → <code>ไม่พบข้อมูล</code> · ถ้าเจอ → ได้ค่าคอลัมน์ A ของแถวที่ตรงกันใน SAP</li>
+        <li><b>ถ้าขึ้น “ไม่พบข้อมูล” ทั้งที่น่าจะมี:</b> ตรวจว่ามีช่องว่างหน้า/หลังข้อความ และชนิดข้อมูลตรงกัน (เลขที่เป็นตัวเลขฝั่งหนึ่ง แต่เป็นข้อความอีกฝั่ง Excel จะมองว่าไม่ตรงกัน)</li>
+        <li>ใช้ได้กับ Excel ทุกรุ่น (ไม่ต้องใช้ XLOOKUP/VSTACK) · ลองกับ 2–3 แถวก่อนลากทั้งคอลัมน์</li>
+      </ol>
+    </details>
   </div>
   <div class="zstep">
     <h3>🎵 TikTok · สูตร Excel</h3>
     <p class="sub" style="margin:0 0 6px"><b>สูตร 1</b> · ค้นหาใน Sheet1 อย่างเดียว</p>
-    <div class="fbox" id="fbox1">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")</div>
-    <button class="btn btn-primary cpF" data-src="fbox1" style="width:100%;margin-top:8px">📋 คัดลอกสูตร 1</button>
+    <div class="fbox" id="fbox_tk1">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),"")</div>
+    <button class="btn btn-primary cpF" data-src="fbox_tk1" style="width:100%;margin-top:8px">📋 คัดลอกสูตร 1</button>
     <details class="zpaste"><summary>วิธีใช้สูตร 1</summary>
       <ol class="hw">
         <li>วางสูตรในช่องผลลัพธ์ <b>แถวที่ 2</b> (แถวเดียวกับ A2) แล้วดับเบิลคลิกมุมขวาล่างของช่องเพื่อลากลงสุดแถว</li>
@@ -296,9 +327,9 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
     </details>
     <hr style="border:0;border-top:1px dashed var(--border);margin:14px 0">
     <p class="sub" style="margin:0 0 6px"><b>สูตร 2</b> · ค้นหา Sheet1 ก่อน ถ้าไม่เจอให้ไปค้นต่อในหลายชีต (Excel 365)</p>
-    <div class="fbox" id="fbox2">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),XLOOKUP(A2,VSTACK(START:END!A2:A5000),VSTACK(START:END!C2:C5000),""))</div>
-    <button class="btn btn-primary cpF" data-src="fbox2" style="width:100%;margin-top:8px">📋 คัดลอกสูตร 2</button>
-    <details class="zpaste" open><summary>วิธีใช้สูตร 2</summary>
+    <div class="fbox" id="fbox_tk2">=IFERROR(INDEX(Sheet1!B:B,MATCH(A2,Sheet1!K:K,0)),XLOOKUP(A2,VSTACK(START:END!A2:A5000),VSTACK(START:END!C2:C5000),""))</div>
+    <button class="btn btn-primary cpF" data-src="fbox_tk2" style="width:100%;margin-top:8px">📋 คัดลอกสูตร 2</button>
+    <details class="zpaste"><summary>วิธีใช้สูตร 2</summary>
       <ol class="hw">
         <li><b>ต้องใช้ Excel 365 หรือ Excel 2024</b> (ต้องมีฟังก์ชัน VSTACK และ XLOOKUP) Excel รุ่นเก่าจะขึ้น <code>#NAME?</code> สูตรนี้เขียนสำหรับ Excel เท่านั้น</li>
         <li><b>สร้างชีตว่าง 2 ชีตชื่อ <code>START</code> และ <code>END</code></b> พิมพ์ชื่อให้ตรงตัวอักษร (คลิกขวาที่แท็บชีต → Insert/Rename)</li>
@@ -324,18 +355,18 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
       <li>ใส่ <b>เงินโอนเข้าบัญชีสุทธิ</b> และรายการหัก (ค่าธรรมเนียม ค่าขนส่ง ขาดส่ง เคลม อื่นๆ) → ดู <b>ส่วนต่างสะสม</b> ต้องเป็น 0.00 จึงจะตรง</li>
       <li>กด <b>☁️ บันทึกลงชีต</b> / <b>📊 ส่งออก Excel</b> / <b>🖨 พิมพ์</b></li>
     </ol>
-    <h3>🤖 Shopee — AI ช่วยกระทบยอด</h3>
+    <h3>🛍 Shopee — สูตร Excel</h3>
     <ol>
-      <li>กดปุ่ม <b>🧰</b> มุมขวาบน แล้วเลือก “เปิดหน้า AI ช่วยกระทบยอด”</li>
-      <li>รูปที่ 1 = ตารางวันโอน + ยอด (ราคาสินค้า) · รูปที่ 2 = รายการขาย (วันที่ + ยอด) ที่เห็นสีไฮไลท์ → กด <b>AI อ่านรูป</b></li>
-      <li><b>ตรวจตัวเลขและสีไฮไลท์ในตารางเทียบกับรูปเสมอ</b> — AI อ่านพลาดได้ ช่องที่อ่านไม่ได้จะมีขอบแดงและระบบไม่เดาให้</li>
-      <li>กด <b>คำนวณจับคู่ยอด</b> → ได้ผล 5 ส่วน: สรุปรายวัน · แถวที่ต้องไฮไลท์ · รายการเหลือ · ทางเลือกอื่น · สรุปรวม</li>
-      <li>ไฮไลท์ใน Excel ตามเลขแถว (กดคัดลอกเลขแถวได้) แล้วเก็บรูปเดือนนี้ไว้เทียบ</li>
+      <li>กดปุ่ม <b>🧰</b> มุมขวาบน แล้วกด <b>📋 คัดลอกสูตร</b></li>
+      <li>วางในช่องผลลัพธ์แถวที่ 2 ของ Excel (แถวเดียวกับ A2 ของชีต Shopee) แล้วลากลงสุดแถว</li>
+      <li>ไฟล์ต้องมีชีต <code>Shopee</code> และ <code>SAP</code> — ขั้นตอนละเอียดดูในหน้า 🧰</li>
     </ol>
-    <p><b>กติกาที่ระบบใช้:</b> ใช้เฉพาะแถวที่ไม่ไฮไลท์ · ห้ามใช้แถวซ้ำข้ามวัน · ห้ามใช้ยอดขายหลังวันโอน · ยอดต้องตรงทุกสตางค์ · คิดทุกวันโอนพร้อมกัน เลือกชุดที่ใกล้วันโอนและต่อเนื่องที่สุด · ถ้าครบไม่ได้จะบอกวันที่มีปัญหา + ยอดที่ขาด/เกิน</p>
-    <p><b>เพิ่มตัวเลขทีหลัง?</b> แก้ในตารางแล้วกดคำนวณใหม่ — คำนวณใหม่จากศูนย์ทุกครั้ง</p>
-    <p><b>โหมดตรวจ (ใช้เฉพาะแถวเขียว):</b> ถ้าคุณไฮไลท์เขียวด้วยมือไว้แล้ว ติ๊กโหมดนี้เพื่อให้ระบบลองจับคู่ด้วยแถวเขียวเท่านั้น ถ้าตรงครบ แปลว่าที่ทำมือไว้ถูกต้อง</p>
-    <p><b>ถ้า AI ใช้ไม่ได้</b> (โควตาหมด/ยังไม่ใส่ key): ใช้ช่อง “วางจาก Excel” หรือกรอกตารางเอง แล้วคำนวณได้เหมือนกัน</p>
+    <h3>🛒 Lazada — สูตร Excel</h3>
+    <ol>
+      <li>กดปุ่ม <b>🧰</b> มุมขวาบน แล้วกด <b>📋 คัดลอกสูตร</b></li>
+      <li>วางในช่องผลลัพธ์แถวที่ 2 ของ Excel (แถวเดียวกับ A2 ของชีต Lazada) แล้วลากลงสุดแถว</li>
+      <li>ไฟล์ต้องมีชีต <code>Lazada</code> และ <code>SAP</code> — ขั้นตอนละเอียดดูในหน้า 🧰</li>
+    </ol>
     <h3>🎵 TikTok — สูตร Excel</h3>
     <ol>
       <li>กดปุ่ม <b>🧰</b> มุมขวาบน → เลือก <b>สูตร 1</b> (ค้นหาใน Sheet1) หรือ <b>สูตร 2</b> (ค้น Sheet1 ก่อน แล้วค้นต่อในหลายชีต) → กดคัดลอก</li>
@@ -348,35 +379,7 @@ details.zpaste textarea{min-height:90px;margin-top:6px}
   <div class="dlgbar"><button class="btn btn-primary" id="hClose">เข้าใจแล้ว</button></div>
 </dialog>
 
-<dialog id="adlg" class="big">
-  <div class="dhead"><h2>🤖 AI ช่วยกระทบยอด Shopee</h2><button class="xbtn" id="aClose" aria-label="ปิด">✕</button></div>
-  <div class="dbody">
-    <div id="zMsg" role="status"></div>
-    <div class="zstep">
-      <h3>ขั้นที่ 1 · ยอดโอน (รูปที่ 1: วันโอน + ราคาสินค้า)</h3>
-      <div class="zrow"><input type="file" id="fTg" accept="image/*" multiple><button class="btn btn-secondary" id="aiTg">🤖 AI อ่านรูป</button></div>
-      <div class="sub" id="fTgN"></div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>วันที่โอน</th><th class="n">ยอด (บาท)</th><th></th></tr></thead><tbody id="tgBody"></tbody></table></div>
-      <div class="toolrow" style="margin-top:8px"><button class="btn btn-secondary" id="addTg">+ เพิ่มแถว</button></div>
-      <details class="zpaste"><summary>หรือวางจาก Excel (วันที่ + ยอด ต่อบรรทัด)</summary><textarea id="txTg" placeholder="23/11/2026&#9;526&#10;27/11/2026&#9;282"></textarea><button class="btn btn-secondary" id="pasteTg" style="margin-top:6px">เพิ่มจากข้อความ</button></details>
-    </div>
-    <div class="zstep">
-      <h3>ขั้นที่ 2 · รายการขาย (รูปที่ 2: วันที่ขาย + ยอด พร้อมสีไฮไลท์)</h3>
-      <div class="zrow"><input type="file" id="fSl" accept="image/*" multiple><button class="btn btn-secondary" id="aiSl">🤖 AI อ่านรูป</button></div>
-      <div class="sub" id="fSlN">แถวที่ไฮไลท์เขียว/ส้ม = ใช้ไปแล้ว/ตัดออก ระบบจะไม่นำมาใช้ · รายการยาวเลือกหลายรูปได้ (เรียงจากบนลงล่าง)</div>
-      <div class="tbl-wrap" style="max-height:340px;overflow:auto"><table class="tbl"><thead><tr><th>แถวที่</th><th>วันที่ขาย</th><th class="n">ยอด (บาท)</th><th>ไฮไลท์</th><th></th></tr></thead><tbody id="slBody"></tbody></table></div>
-      <div class="toolrow" style="margin-top:8px"><button class="btn btn-secondary" id="addSl">+ เพิ่มแถว</button></div>
-      <details class="zpaste"><summary>หรือวางจาก Excel (วันที่ + ยอด ต่อบรรทัด)</summary><textarea id="txSl" placeholder="16/11/2026&#9;486&#10;23/11/2026&#9;282"></textarea><button class="btn btn-secondary" id="pasteSl" style="margin-top:6px">เพิ่มจากข้อความ</button></details>
-    </div>
-    <div class="zstep">
-      <h3>ขั้นที่ 3 · คำนวณ</h3>
-      <div class="sub" id="zStat" style="margin-bottom:8px"></div>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:10px"><input type="checkbox" id="zChk" style="width:20px;height:20px;min-height:0"> โหมดตรวจ: ใช้เฉพาะแถว 🟩 เขียว (เทียบกับที่ทำมือไว้)</label>
-      <div class="toolrow" style="margin:0"><button class="btn btn-primary" id="zGo" style="flex:1">🧮 คำนวณจับคู่ยอด</button><button class="btn btn-ghost" id="zClear">ล้างหน้านี้</button></div>
-    </div>
-    <div id="zOut"></div>
-  </div>
-</dialog>
+
 
 <script>
 // URL ชีตกลาง (Apps Script) — บันทึกการกระทบยอดลงแท็บ กระทบยอด / กระทบยอด_รายการ
@@ -584,390 +587,72 @@ $('btnXlsx').onclick=()=>{
 
 chips();render();
 
-/* ===== ตัวคำนวณจับคู่ยอด ===== */
-/* ตัวแก้การกระทบยอด (Subset Sum + Backtracking) — คำนวณจริงด้วยโค้ด ไม่ใช้ AI เดา
-   กติกา (จากพรอมต์ของผู้ใช้): ใช้เฉพาะรายการไม่ไฮไลท์ (หรือที่อนุญาต) · ห้ามใช้รายการซ้ำข้ามวัน ·
-   ห้ามใช้ยอดขายหลังวันที่โอน · ยอดต้องตรงทุกสตางค์ · คิดทุกวันพร้อมกัน · เลือกชุดที่ใกล้วันโอนและต่อเนื่องที่สุด ·
-   ถ้าครบไม่ได้ ให้หาชุดที่ตรงได้มากที่สุด แล้วบอกวันที่ขาด/เกิน */
-(function (root) {
-  'use strict'
-  const toC = (x) => Math.round(Number(x) * 100)
-  const dayNum = (iso) => { const p = String(iso).split('-').map(Number); return Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000) }
-  const isIso = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && !isNaN(dayNum(s))
-  const WINDOWS = [7, 14, 31, Infinity]
-  const DEF = { maxK: 10, nodeBudget: 600000, candKeep: 80, candHard: 6000, jointNodes: 400000, timeMs: 6000 }
-
-  function prepare(targets, sales) {
-    const bad = []
-    const items = sales.map((s, i) => {
-      if (!isIso(s.date) || !(Number(s.amt) > 0)) bad.push('รายการขายแถว ' + (s.row || i + 1) + ': วันที่หรือยอดไม่ถูกต้อง')
-      return { i: i, row: s.row || i + 1, date: s.date, dn: isIso(s.date) ? dayNum(s.date) : NaN, c: toC(s.amt), amt: Number(s.amt), hl: !!s.hl, allow: !!s.allow, ok: isIso(s.date) && Number(s.amt) > 0 && (!s.hl || !!s.allow) }
-    })
-    const ts = targets.map((t, k) => {
-      if (!isIso(t.date) || !(Number(t.amt) > 0)) bad.push('ยอดโอนบรรทัด ' + (k + 1) + ': วันที่หรือยอดไม่ถูกต้อง')
-      return { k: k, date: t.date, dn: isIso(t.date) ? dayNum(t.date) : NaN, c: toC(t.amt), amt: Number(t.amt) }
-    }).filter((t) => isIso(t.date) && t.c > 0)
-    return { items: items, ts: ts, bad: bad }
-  }
-
-  // ลำดับแถวของรายการที่ใช้ได้ (ไว้วัด "ความต่อเนื่อง": จำนวนรายการที่ข้ามไประหว่างรายการที่เลือก)
-  function okRank(items) {
-    const order = items.filter((x) => x.ok).sort((a, b) => a.row - b.row), rank = {}
-    order.forEach((x, n) => { rank[x.i] = n })
-    return rank
-  }
-  function candCost(idxs, t, items, rank) {
-    let age = 0; idxs.forEach((i) => { age += t.dn - items[i].dn })
-    const rs = idxs.map((i) => rank[i]).sort((a, b) => a - b); let jumps = 0
-    for (let n = 1; n < rs.length; n++) jumps += rs[n] - rs[n - 1] - 1
-    return age + jumps * 2 + idxs.length
-  }
-
-  function genCands(t, items, rank, W, o, deadline) {
-    const pool = items.filter((x) => x.ok && x.dn <= t.dn && t.dn - x.dn <= W && x.c <= t.c).sort((a, b) => (t.dn - a.dn) - (t.dn - b.dn) || a.row - b.row)
-    const suf = new Array(pool.length + 1).fill(0); for (let n = pool.length - 1; n >= 0; n--) suf[n] = suf[n + 1] + pool[n].c
-    const out = []; let nodes = 0, trunc = false, chosen = []
-    ;(function dfs(n, sum) {
-      if (trunc) return
-      if (sum === t.c) { out.push(chosen.slice()); if (out.length >= o.candHard) trunc = true; return }
-      if (n >= pool.length || chosen.length >= o.maxK || sum + suf[n] < t.c) return
-      if (++nodes > o.nodeBudget || ((nodes & 4095) === 0 && Date.now() > deadline)) { trunc = true; return }
-      const it = pool[n]
-      if (sum + it.c <= t.c) { chosen.push(it.i); dfs(n + 1, sum + it.c); chosen.pop() }
-      dfs(n + 1, sum)
-    })(0, 0)
-    const list = out.map((idxs) => ({ idxs: idxs, cost: candCost(idxs, t, items, rank) })).sort((a, b) => a.cost - b.cost)
-    return { list: list.slice(0, o.candKeep), total: out.length, trunc: trunc }
-  }
-
-  // เลือก 1 ชุดต่อวันโอน ห้ามใช้รายการซ้ำ — ตรงให้ได้มากที่สุด แล้วค่อยเลือกชุดที่ "ใกล้ + ต่อเนื่อง" ที่สุด
-  function joint(ts, cands, nItems, o, deadline) {
-    const order = ts.map((t, n) => n).sort((a, b) => cands[a].list.length - cands[b].list.length)
-    const used = new Array(nItems).fill(false), assign = new Array(ts.length).fill(-1)
-    let best = -1, sols = [], nodes = 0, stop = false
-    const KEEP = 3
-    const push = (m, cost) => {
-      if (m < best) return
-      if (m > best) { best = m; sols = [] }
-      const key = assign.map((c, n) => (c < 0 ? '-' : cands[n].list[c].idxs.slice().sort((x, y) => x - y).join('.'))).join('|')
-      if (sols.some((s) => s.key === key)) return
-      sols.push({ m: m, cost: cost, assign: assign.slice(), key: key }); sols.sort((a, b) => a.cost - b.cost); if (sols.length > KEEP) sols.pop()
-    }
-    ;(function dfs(pos, matched, cost) {
-      if (stop) return
-      if (++nodes > o.jointNodes || ((nodes & 1023) === 0 && Date.now() > deadline)) { stop = true; return }
-      const left = order.length - pos
-      if (matched + left < best) return
-      if (matched + left === best && sols.length >= KEEP && cost >= sols[sols.length - 1].cost) return
-      if (pos === order.length) { push(matched, cost); return }
-      const n = order[pos], L = cands[n].list
-      for (let c = 0; c < L.length; c++) {
-        const idxs = L[c].idxs; let clash = false
-        for (let q = 0; q < idxs.length; q++) if (used[idxs[q]]) { clash = true; break }
-        if (clash) continue
-        idxs.forEach((i) => { used[i] = true }); assign[n] = c
-        dfs(pos + 1, matched + 1, cost + L[c].cost)
-        idxs.forEach((i) => { used[i] = false }); assign[n] = -1
-        if (stop) return
-      }
-      dfs(pos + 1, matched, cost + 100000) // ข้ามวันนี้ (ตรงไม่ได้)
-    })(0, 0, 0)
-    return { best: best, sols: sols, stopped: stop }
-  }
-
-  // วันที่ตรงไม่ได้: หาผลรวมที่ใกล้ยอดเป้าหมายที่สุดจากรายการที่เหลือ (บอกยอดขาด/เกิน)
-  function nearest(t, items, usedSet) {
-    const pool = items.filter((x) => x.ok && !usedSet[x.i] && x.dn <= t.dn && t.dn - x.dn <= 31 && x.c <= t.c + 5000000).sort((a, b) => (t.dn - a.dn) - (t.dn - b.dn) || a.row - b.row).slice(0, 40)
-    if (!pool.length) return null
-    const maxC = Math.max.apply(null, pool.map((x) => x.c)), cap = t.c + maxC
-    let reach = new Map([[0, null]])
-    pool.forEach((it) => {
-      const add = []
-      reach.forEach((v, s) => { const ns = s + it.c; if (ns <= cap && !reach.has(ns)) add.push([ns, { prev: s, i: it.i }]) })
-      add.forEach((e) => { if (reach.size < 250000) reach.set(e[0], e[1]) })
-    })
-    let bs = null, bd = Infinity
-    reach.forEach((v, s) => { if (s === 0) return; const d = Math.abs(s - t.c); if (d < bd || (d === bd && s < bs)) { bd = d; bs = s } })
-    if (bs === null) return null
-    const idxs = []; let cur = bs; while (cur) { const e = reach.get(cur); idxs.push(e.i); cur = e.prev }
-    return { sum: bs, diff: bs - t.c, idxs: idxs.reverse() }
-  }
-
-  function solve(targets, sales, opt) {
-    const o = Object.assign({}, DEF, opt || {}), t0 = Date.now(), deadline = t0 + o.timeMs
-    const P = prepare(targets, sales), items = P.items, ts = P.ts.sort((a, b) => a.dn - b.dn || a.k - b.k)
-    const rank = okRank(items), notes = [], res = { bad: P.bad, notes: notes }
-    if (!ts.length) { res.empty = true; return res }
-    let overall = null
-    for (let w = 0; w < WINDOWS.length; w++) {
-      const W = WINDOWS[w], cands = ts.map((t) => genCands(t, items, rank, W, o, deadline))
-      const J = joint(ts, cands, items.length, o, deadline)
-      const rank2 = J.best * 1e6 - (J.sols[0] ? J.sols[0].cost : 0) - w
-      if (!overall || J.best > overall.J.best || (J.best === overall.J.best && w < overall.w && false)) overall = { J: J, cands: cands, W: W, w: w, trunc: cands.some((c) => c.trunc), stopped: J.stopped }
-      if (J.best === ts.length) { overall = { J: J, cands: cands, W: W, w: w, trunc: cands.some((c) => c.trunc), stopped: J.stopped }; break }
-      if (Date.now() > deadline) { notes.push('หมดเวลาคำนวณระหว่างขยายช่วงวันที่ — ผลที่แสดงคือชุดที่ดีที่สุดที่หาได้ทัน'); break }
-    }
-    const J = overall.J, sol = J.sols[0], usedSet = {}, rows = []
-    ts.forEach((t, n) => {
-      const c = sol ? sol.assign[n] : -1, cand = c >= 0 ? overall.cands[n].list[c] : null
-      if (cand) cand.idxs.forEach((i) => { usedSet[i] = t.k })
-      rows.push({ t: t, cand: cand, n: n })
-    })
-    rows.forEach((r) => {
-      if (r.cand) {
-        r.idxs = r.cand.idxs.slice().sort((a, b) => items[a].row - items[b].row)
-        r.sum = r.idxs.reduce((a, i) => a + items[i].c, 0)
-        // ชุดทางเลือก: ชุดอื่นของวันนี้ ที่ไม่ชนกับรายการที่วันอื่นใช้อยู่
-        const other = {}; Object.keys(usedSet).forEach((i) => { if (usedSet[i] !== r.t.k) other[i] = 1 })
-        const mine = r.cand.idxs.slice().sort((a, b) => a - b).join('.')
-        r.alts = overall.cands[r.n].list.filter((c) => c.idxs.slice().sort((a, b) => a - b).join('.') !== mine && !c.idxs.some((i) => other[i])).slice(0, 2)
-        r.ways = overall.cands[r.n].total
-      } else r.near = nearest(r.t, items, usedSet)
-    })
-    // ตรวจซ้ำ: ไม่มีรายการใดถูกใช้ 2 ครั้ง · ยอดตรงทุกสตางค์
-    const seen = {}; let dup = 0
-    rows.forEach((r) => { if (r.idxs) r.idxs.forEach((i) => { if (seen[i]) dup++; seen[i] = 1 }) })
-    const afterOnly = items.filter((x) => x.ok && !usedSet[x.i]).length
-    Object.assign(res, { rows: rows, items: items, used: usedSet, matched: J.best, total: ts.length, W: overall.W, dup: dup, remaining: items.filter((x) => x.ok && usedSet[x.i] === undefined), ignoredHl: items.filter((x) => x.hl && !x.allow), alts: J.sols.slice(1).map((sl) => ({ cost: sl.cost, m: sl.m, days: ts.map((t, n) => { const c = sl.assign[n]; return { t: t, idxs: c >= 0 ? overall.cands[n].list[c].idxs.slice().sort((x, y) => items[x].row - items[y].row) : null } }) })), altCount: J.sols.length, trunc: overall.trunc, stopped: overall.stopped, ms: Date.now() - t0, afterOnly: afterOnly })
-    if (overall.trunc) notes.push('ชุดตัวเลขที่เป็นไปได้มีมากเกินไป ระบบตัดการค้นหาตามเพดานที่ตั้งไว้ — ชุดที่แสดงยังตรงทุกสตางค์ แต่อาจมีชุดอื่นที่ไม่ได้แสดง')
-    if (overall.stopped) notes.push('การคำนวณรวมทุกวันหมดเวลา — ผลคือชุดที่ดีที่สุดที่หาได้ทัน')
-    return res
-  }
-
-  const api = { solve: solve, toC: toC, dayNum: dayNum, isIso: isIso }
-  if (typeof module !== 'undefined' && module.exports) module.exports = api
-  root.ReconSolver = api
-})(typeof window !== 'undefined' ? window : globalThis)
-
-
-/* =====================================================================
-   🧰 เครื่องมือช่วยกระทบยอด: Shopee (AI อ่านรูป + ตัวคำนวณจับคู่ยอด) · TikTok (คัดลอกสูตร) · ปุ่มช่วยเหลือ
-   หลักการ: AI ทำหน้าที่ "อ่านตัวเลขจากรูป" เท่านั้น → ผู้ใช้ตรวจ/แก้ในตาราง → จับคู่ยอดด้วยโค้ด (Subset Sum + Backtracking) ไม่ใช้ AI เดาตัวเลข
-   ===================================================================== */
-const pad2=n=>String(n).padStart(2,'0');
-const dmy=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(iso||'-')};
-const money=c=>(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const amtTxt=a=>Number(a).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
-function defYear(){const m=/^(\d{4})/.exec($('d2').value||$('d1').value||'');return m?+m[1]:new Date().getFullYear()}
-function parseDate(v,yr){
-  v=String(v==null?'':v).trim();if(!v)return '';
-  let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v),y,mo,d;
-  if(m){y=+m[1];mo=+m[2];d=+m[3]}
-  else if((m=/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?/.exec(v))){d=+m[1];mo=+m[2];y=m[3]?+m[3]:yr;if(y<100)y+=2000}
-  else return '';
-  if(y>2400)y-=543;
-  if(mo<1||mo>12||d<1||d>31)return '';
-  const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCMonth()!==mo-1)return '';
-  return y+'-'+pad2(mo)+'-'+pad2(d);
+/* ===== 📂 ดึงรายการย้อนหลังจากชีตกลาง (เปิดดู / แก้ / พิมพ์ซ้ำ) ===== */
+let HIST=[];
+async function callSync(body){
+  const res=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const t=await res.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error(/<html/i.test(t)?'Apps Script ตอบกลับเป็นหน้าเว็บ — ตรวจการ Deploy (Anyone)':'ข้อมูลตอบกลับผิดรูปแบบ')}
+  if(!j.ok)throw new Error(j.message||j.error||'ไม่สำเร็จ');
+  return j.data;
 }
-function parseAmt(v){if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[,฿\s]/g,''));return isFinite(n)?Math.round(n*100)/100:null}
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('histBtn').onclick=()=>{
+  if(!$('lf').value){const d=new Date();$('lt').value=isoD(d);d.setDate(d.getDate()-120);$('lf').value=isoD(d)}
+  $('ldlg').showModal();if(!HIST.length)histGo();else histDraw();
+};
+$('lClose').onclick=()=>$('ldlg').close();
+$('lGo').onclick=()=>histGo();
+$('lc').onchange=()=>histDraw();
+async function histGo(){
+  if(!SYNC_URL){$('lMsg').textContent='ยังไม่ได้ตั้งค่า URL ชีตกลาง';return}
+  $('lMsg').textContent='กำลังค้นหา…';$('lList').innerHTML='';$('lGo').disabled=true;
+  try{const d=await callSync({action:'reconList',from:$('lf').value,to:$('lt').value});HIST=(d.rows||[]).sort((a,b)=>String(b.saved).localeCompare(String(a.saved)));histDraw()}
+  catch(e){HIST=[];$('lMsg').textContent='⚠️ ดึงรายการไม่สำเร็จ: '+(navigator.onLine===false?'ไม่มีอินเทอร์เน็ต':e.message)}
+  $('lGo').disabled=false;
+}
+function histDraw(){
+  const c=$('lc').value,L=HIST.filter(x=>!c||x.channel===c);
+  $('lMsg').textContent=L.length?'พบ '+L.length+' รายการ (ใหม่สุดก่อน)':'ไม่พบรายการในช่วงนี้ — ลองขยายช่วงวันที่';
+  $('lList').innerHTML=L.map((x,i)=>{const ok=Math.abs(x.v)<0.005;return `<div class="hitem"><b>${esc(x.id)}</b> · ${esc(x.channel)}
+    <div class="hs">📅 ${esc(dmy(x.from))} – ${esc(dmy(x.to))} · 👤 ${esc(x.by||'-')} · ${x.n} รายการ · บันทึก ${esc(x.saved)}</div>
+    <div class="hs">ยอดขาย SAP ${fmt(x.sap)} · เงินโอน ${fmt(x.net)} · <span class="${ok?'ok':'bad'}">${ok?'ยอดตรงกัน':esc(x.status)}</span></div>
+    <div class="hb"><button class="btn btn-secondary" data-ho="${esc(x.id)}">📂 เปิด / แก้ไข</button><button class="btn btn-primary" data-hp="${esc(x.id)}">🖨 เปิดแล้วดูใบพิมพ์</button></div></div>`}).join('');
+}
+const dmy=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(iso||'-')};
+let hArm='';
+$('lList').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.dataset.ho||b.dataset.hp,print=!!b.dataset.hp;if(!id)return;
+  // งานที่กำลังทำอยู่และยังไม่ได้บันทึกลงชีต → ถามยืนยัน (แตะซ้ำ)
+  const dirty=(S.length||num('net'))&&!R.savedAt&&R.id!==id;
+  if(dirty&&hArm!==id){hArm=id;const o=b.textContent;b.textContent='⚠️ งานตอนนี้ยังไม่ได้บันทึก จะถูกแทนที่ — แตะอีกครั้ง';setTimeout(()=>{if(hArm===id){hArm='';b.textContent=o}},4000);return}
+  hArm='';b.disabled=true;const o=b.textContent;b.textContent='กำลังโหลด…';
+  try{
+    const d=await callSync({action:'reconGet',id:id}),r=d.rec;
+    S=(d.rows||[]).map(x=>({iv:x.iv,so:x.so,order:x.order,date:x.date,code:x.code,name:x.name,total:x.total}));
+    R={skipped:0,id:r.id,savedAt:new Date().toISOString()};
+    $('ch').value=r.channel||'Shopee';$('d1').value=r.from||'';$('d2').value=r.to||'';$('by').value=r.by||'';
+    $('net').value=r.net||'';ADJ.forEach(([k,i])=>$(i).value=r[k]||'');
+    render();$('ldlg').close();
+    say('📂 เปิดรายการ '+r.id+' แล้ว ('+S.length+' รายการ) — แก้ไขได้ หรือกด 🖨 พิมพ์ · ถ้าบันทึกลงชีตอีกครั้ง จะอัปเดตทับเลขที่เดิม');
+    if(print)$('btnPrint').click();
+  }catch(err){b.disabled=false;b.textContent=o;$('lMsg').textContent='⚠️ เปิดรายการไม่สำเร็จ: '+err.message+(/UNKNOWN_ACTION|ไม่รู้จักคำสั่ง/.test(err.message)?' — ต้องอัปเดต Apps Script (Central.gs) เป็นเวอร์ชันล่าสุดก่อน':'')}
+};
 
-// ---------- สถานะ ----------
-let Z={tg:[],sl:[],chk:false};
-try{Z=Object.assign(Z,JSON.parse(localStorage.getItem('ms_ai')||'{}'))}catch(e){}
-function zSave(){try{localStorage.setItem('ms_ai',JSON.stringify(Z))}catch(e){}}
-let LAST=null;
-
-// ---------- กล่องเครื่องมือ (ปุ่ม 🧰 บนแถบหัวแอป) ----------
+/* ===== 🧰 เครื่องมือ: สูตร Excel ของ Shopee + ปุ่มช่วยเหลือ ===== */
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
 }
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('button');if(!t)return;
-  if(t.classList.contains('cpF')){const src=$(t.dataset.src),ok=await copyText(src.textContent.trim());const o=t.dataset.o||t.textContent;t.dataset.o=o;t.textContent=ok?'✅ คัดลอกแล้ว — ไปวางใน Excel ได้เลย':'⚠️ คัดลอกไม่ได้ — กดค้างที่สูตรแล้วเลือกคัดลอก';setTimeout(()=>{t.textContent=o},2600)}
-  if(t.id==='openAi')openAi();
+  const t=e.target.closest('button.cpF');if(!t)return;
+  const ok=await copyText($(t.dataset.src).textContent.trim());const o=t.dataset.o||t.textContent;t.dataset.o=o;
+  t.textContent=ok?'✅ คัดลอกแล้ว':'⚠️ คัดลอกไม่ได้ — กดค้างที่สูตรแล้วเลือกคัดลอกเอง';setTimeout(()=>{t.textContent=o},2200);
 });
 $('toolBtn').onclick=()=>$('tdlg').showModal();
 $('tClose').onclick=()=>$('tdlg').close();
-
-// ---------- ปุ่มช่วยเหลือ ----------
 $('helpBtn').onclick=()=>$('hdlg').showModal();
 $('hClose').onclick=()=>$('hdlg').close();
-
-// ---------- หน้าต่าง AI Shopee ----------
-function openAi(){$('tdlg').close();zRender();$('adlg').showModal()}
-$('aClose').onclick=()=>$('adlg').close();
-const zmsg=(t,bad)=>{const m=$('zMsg');m.textContent=t||'';m.className=bad?'zbad':''};
-
-function zRender(){
-  $('zChk').checked=!!Z.chk;
-  $('tgBody').innerHTML=Z.tg.length?Z.tg.map((r,i)=>`<tr><td>${i+1}</td><td><input type="date" data-z="tg" data-i="${i}" data-k="date" value="${esc(r.date||'')}" class="${r.date?'':'inv'}"></td><td class="n"><input type="number" step="0.01" inputmode="decimal" data-z="tg" data-i="${i}" data-k="amt" value="${r.amt==null?'':r.amt}" class="${r.amt>0?'':'inv'}"></td><td><button class="del" data-zd="tg" data-i="${i}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">ยังไม่มีข้อมูล — ให้ AI อ่านรูป หรือกด “+ เพิ่มแถว”</td></tr>';
-  $('slBody').innerHTML=Z.sl.length?Z.sl.map((r,i)=>`<tr class="hl-${r.hl||'n'}"><td><input type="number" data-z="sl" data-i="${i}" data-k="row" value="${r.row==null?'':r.row}" style="min-width:64px"></td><td><input type="date" data-z="sl" data-i="${i}" data-k="date" value="${esc(r.date||'')}" class="${r.date?'':'inv'}"></td><td class="n"><input type="number" step="0.01" inputmode="decimal" data-z="sl" data-i="${i}" data-k="amt" value="${r.amt==null?'':r.amt}" class="${r.amt>0?'':'inv'}"></td><td><select data-z="sl" data-i="${i}" data-k="hl"><option value=""${!r.hl?' selected':''}>ไม่ไฮไลท์</option><option value="g"${r.hl==='g'?' selected':''}>🟩 เขียว</option><option value="o"${r.hl==='o'?' selected':''}>🟧 ส้ม</option></select></td><td><button class="del" data-zd="sl" data-i="${i}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">ยังไม่มีข้อมูล</td></tr>';
-  const free=Z.sl.filter(r=>!r.hl).length;
-  $('zStat').textContent='ยอดโอน '+Z.tg.length+' วัน · รายการขาย '+Z.sl.length+' แถว (ไม่ไฮไลท์ '+free+' · ไฮไลท์ '+(Z.sl.length-free)+')';
-  zSave();
-}
-$('adlg').addEventListener('input',e=>{
-  const t=e.target,z=t.dataset.z;if(!z)return;
-  const r=Z[z][+t.dataset.i],k=t.dataset.k;
-  if(k==='date')r.date=t.value;else if(k==='hl')r.hl=t.value;else if(k==='row')r.row=t.value===''?null:+t.value;else r.amt=t.value===''?null:parseAmt(t.value);
-  if(k==='hl'||k==='date'||k==='amt'){t.classList.toggle('inv',k==='date'?!r.date:k==='amt'?!(r.amt>0):false)}
-  if(k==='hl'){t.closest('tr').className='hl-'+(r.hl||'n')}
-  const free=Z.sl.filter(x=>!x.hl).length;$('zStat').textContent='ยอดโอน '+Z.tg.length+' วัน · รายการขาย '+Z.sl.length+' แถว (ไม่ไฮไลท์ '+free+' · ไฮไลท์ '+(Z.sl.length-free)+')';zSave();
-});
-$('adlg').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.zd){Z[b.dataset.zd].splice(+b.dataset.i,1);zRender()}
-});
-$('zChk').onchange=()=>{Z.chk=$('zChk').checked;zSave()};
-$('addTg').onclick=()=>{Z.tg.push({date:'',amt:null});zRender()};
-$('addSl').onclick=()=>{const last=Z.sl[Z.sl.length-1];Z.sl.push({row:last&&last.row!=null?last.row+1:Z.sl.length+1,date:last?last.date:'',amt:null,hl:''});zRender()};
-let zArm=0;$('zClear').onclick=()=>{const b=$('zClear');if(!zArm){zArm=1;b.dataset.t=b.textContent;b.textContent='⚠️ แตะอีกครั้งเพื่อล้าง';setTimeout(()=>{if(zArm){zArm=0;b.textContent=b.dataset.t}},3000);return}zArm=0;b.textContent=b.dataset.t;Z.tg=[];Z.sl=[];LAST=null;$('zOut').innerHTML='';zRender();zmsg('ล้างข้อมูลในหน้านี้แล้ว')};
-
-// วางจาก Excel (ทางเลือกที่ไม่ต้องใช้ AI): 1 บรรทัด = วันที่ + ยอดเงิน
-function parsePaste(txt,yr,isSale){
-  const out=[];let n=0;
-  txt.split(/\r?\n/).forEach(line=>{
-    if(!line.trim())return;
-    const toks=line.split(/\t|\s{2,}|\s+/).map(s=>s.trim()).filter(Boolean);
-    let date='',amt=null,row=null;
-    const nums=[];
-    toks.forEach(tk=>{const d=!date&&parseDate(tk,yr);if(d&&/[\/.\-]/.test(tk)){date=d;return}const a=parseAmt(tk);if(a!=null&&/^[\d,]+(\.\d+)?$/.test(tk))nums.push(a)});
-    if(isSale&&nums.length>=2&&Number.isInteger(nums[0])&&nums[0]<5000){row=nums[0];amt=nums[nums.length-1]}else amt=nums.length?nums[nums.length-1]:null;
-    if(!date&&amt==null)return;
-    n++;out.push(isSale?{row:row!=null?row:n,date,amt,hl:''}:{date,amt});
-  });
-  return out;
-}
-$('pasteTg').onclick=()=>{const r=parsePaste($('txTg').value,defYear(),false);if(!r.length){zmsg('ไม่พบข้อมูล — แต่ละบรรทัดต้องมี วันที่ + ยอดเงิน เช่น 23/11/2026  526',1);return}Z.tg=Z.tg.concat(r);$('txTg').value='';zRender();zmsg('เพิ่มยอดโอน '+r.length+' วัน')};
-$('pasteSl').onclick=()=>{const r=parsePaste($('txSl').value,defYear(),true);if(!r.length){zmsg('ไม่พบข้อมูล — แต่ละบรรทัดต้องมี วันที่ + ยอดเงิน',1);return}Z.sl=Z.sl.concat(r);$('txSl').value='';zRender();zmsg('เพิ่มรายการขาย '+r.length+' แถว (ไฮไลท์ต้องเลือกเองในตาราง)')};
-
-// ---------- ให้ AI อ่านรูป ----------
-function fileToJpeg(f){
-  return new Promise((res,rej)=>{
-    const u=URL.createObjectURL(f),im=new Image();
-    im.onload=()=>{const M=2400,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.92))};
-    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('เปิดรูปไม่ได้: '+f.name))};im.src=u;
-  });
-}
-const AI_SYS='คุณคือผู้ช่วยอ่านตารางจากภาพหน้าจอ Excel เพื่อทำบัญชี หน้าที่เดียวคือ "คัดลอกตัวเลขตามที่เห็น" ห้ามคำนวณ ห้ามเดา ห้ามปัดเศษ ห้ามเติมตัวเลขที่ไม่เห็น ถ้าอ่านไม่ชัดหรือไม่แน่ใจ ให้ใส่ null ในช่องนั้นและบอกไว้ใน notes ตอบเป็น JSON เท่านั้น';
-function aiPrompt(kind,yr){
-  const base='ปีที่ใช้เมื่อในรูปไม่มีปี: '+yr+' (ถ้าเป็นปี พ.ศ. ให้แปลงเป็น ค.ศ.) · วันที่ต้องตอบเป็นรูปแบบ YYYY-MM-DD · ตัวเลขเงินตอบเป็น number ไม่มีจุลภาค คงทศนิยมตามที่เห็น · เรียงตามลำดับในรูปจากบนลงล่าง ไม่ข้ามแถว\n';
-  if(kind==='tg')return base+'ภาพนี้คือตาราง "วันที่โอนเงิน" และ "ราคาสินค้า" (ยอดเป้าหมายของแต่ละวันโอน) ให้ดึงทุกแถวที่เป็นวันโอน+ยอดเงิน ตอบ JSON: {"transfers":[{"date":"YYYY-MM-DD หรือ null","amount":number หรือ null}],"notes":["ข้อสังเกต/จุดที่อ่านไม่ชัด"]}';
-  return base+'ภาพนี้คือรายการยอดขาย (วันที่ขาย + จำนวนเงิน) ให้ดึงทุกแถว พร้อมหมายเลขแถวที่เห็นในรูป (ถ้าไม่มีเลขแถวให้ใส่ null) และสีพื้นหลังของแถว/ช่องนั้น: "none" = ไม่มีสี/ขาว, "green" = เขียว, "orange" = ส้ม/เหลืองส้ม, "other" = สีอื่น ตอบ JSON: {"sales":[{"row":number หรือ null,"date":"YYYY-MM-DD หรือ null","amount":number หรือ null,"highlight":"none|green|orange|other"}],"notes":["ข้อสังเกต/จุดที่อ่านไม่ชัด"]}';
-}
-function pickJson(t){
-  t=String(t||'').replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();
-  try{return JSON.parse(t)}catch(e){}
-  const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}
-  throw new Error('AI ตอบกลับรูปแบบที่อ่านไม่ได้ — ลองกดอ่านใหม่ หรือใช้ช่อง “วางจาก Excel”');
-}
-async function callAi(kind,files){
-  const media=[];for(let i=0;i<files.length;i++)media.push({data:await fileToJpeg(files[i]),label:'รูปที่ '+(i+1)+' จาก '+files.length});
-  const res=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ai',provider:'auto',json:true,system:AI_SYS,prompt:aiPrompt(kind,defYear()),media})});
-  const t=await res.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error(/<html/i.test(t)?'Apps Script ตอบกลับเป็นหน้าเว็บ — ตรวจการ Deploy (Anyone)':'ข้อมูลตอบกลับผิดรูปแบบ')}
-  if(!j.ok)throw new Error(j.message||j.error||'AI ใช้ไม่ได้');
-  return {obj:pickJson(j.data&&j.data.text),model:(j.data.provider||'')+' '+(j.data.model||'')};
-}
-async function readImages(kind){
-  const inp=$(kind==='tg'?'fTg':'fSl'),files=Array.from(inp.files||[]);
-  if(!files.length){zmsg('ยังไม่ได้เลือกรูป'+(kind==='tg'?' (ตารางวันโอน)':' (รายการขาย)'),1);return}
-  if(!SYNC_URL){zmsg('ยังไม่ได้ตั้งค่า URL ชีตกลาง',1);return}
-  const btn=$(kind==='tg'?'aiTg':'aiSl');btn.disabled=true;const o=btn.textContent;btn.textContent='⏳ AI กำลังอ่านรูป…';zmsg('AI กำลังอ่านรูป อาจใช้เวลา 10–40 วินาที…');
-  try{
-    const {obj,model}=await callAi(kind,files),yr=defYear(),notes=(obj.notes||[]).filter(Boolean).map(String);
-    if(kind==='tg'){
-      const rows=(obj.transfers||[]).map(x=>({date:parseDate(x.date,yr),amt:parseAmt(x.amount)}));
-      if(!rows.length)throw new Error('AI ไม่พบแถวยอดโอนในรูป');
-      Z.tg=rows;
-    }else{
-      const rows=(obj.sales||[]).map((x,i)=>({row:x.row==null?i+1:+x.row,date:parseDate(x.date,yr),amt:parseAmt(x.amount),hl:/green|เขียว/i.test(x.highlight||'')?'g':/orange|ส้ม/i.test(x.highlight||'')?'o':/other/i.test(x.highlight||'')?'o':''}));
-      if(!rows.length)throw new Error('AI ไม่พบรายการขายในรูป');
-      Z.sl=rows;
-    }
-    zRender();
-    const bad=(kind==='tg'?Z.tg:Z.sl).filter(r=>!r.date||!(r.amt>0)).length;
-    zmsg('✅ อ่านแล้ว '+(kind==='tg'?Z.tg.length+' วันโอน':Z.sl.length+' แถว')+' ('+model.trim()+')'+(bad?' · ⚠️ มี '+bad+' ช่องที่อ่านไม่ได้ (ขอบแดง) — กรอกให้ครบก่อนคำนวณ':' · กรุณาตรวจตัวเลข/สีไฮไลท์เทียบกับรูปก่อนกดคำนวณ')+(notes.length?' · AI แจ้ง: '+notes.slice(0,3).join(' / '):''),bad>0);
-  }catch(e){zmsg('⚠️ '+(navigator.onLine===false?'ไม่มีอินเทอร์เน็ต':e.message)+' — หรือกรอก/วางข้อมูลเองด้านล่างได้',1)}
-  btn.disabled=false;btn.textContent=o;
-}
-$('aiTg').onclick=()=>readImages('tg');$('aiSl').onclick=()=>readImages('sl');
-['fTg','fSl'].forEach(id=>$(id).onchange=()=>{const n=$(id).files.length;$(id+'N').textContent=n?'เลือกแล้ว '+n+' รูป':''});
-
-// ---------- คำนวณ ----------
-function runSolve(){
-  const bad=[];
-  Z.tg.forEach((r,i)=>{if(!r.date||!(r.amt>0))bad.push('ยอดโอนแถว '+(i+1))});
-  Z.sl.forEach((r,i)=>{if(!r.date||!(r.amt>0))bad.push('รายการขายลำดับ '+(i+1)+(r.row!=null?' (แถว '+r.row+')':''))});
-  if(!Z.tg.length){zmsg('ยังไม่มียอดโอน (รูปที่ 1)',1);return}
-  if(!Z.sl.length){zmsg('ยังไม่มีรายการขาย (รูปที่ 2)',1);return}
-  if(bad.length){zmsg('⚠️ ข้อมูลที่อ่านไม่ได้/ว่าง (ขอบแดง) ต้องแก้ก่อน ระบบไม่เดาให้: '+bad.slice(0,8).join(', ')+(bad.length>8?' …อีก '+(bad.length-8):''),1);return}
-  const chk=!!Z.chk;
-  if(chk&&!Z.sl.some(r=>r.hl==='g')){zmsg('โหมดตรวจต้องมีรายการสีเขียวอย่างน้อย 1 แถว',1);return}
-  const sales=Z.sl.map((r,i)=>({row:r.row!=null?r.row:i+1,date:r.date,amt:r.amt,hl:chk?r.hl!=='g':!!r.hl,color:r.hl||''}));
-  const btn=$('zGo');btn.disabled=true;zmsg('กำลังคำนวณ…');
-  setTimeout(()=>{
-    try{const r=ReconSolver.solve(Z.tg.map(x=>({date:x.date,amt:x.amt})),sales);LAST={r:r,chk:chk,sales:sales};showResult(r,chk);zmsg(r.matched===r.total?'✅ จับคู่ครบทุกวันโอนแล้ว — โปรดตรวจเทียบรายการจริงก่อนไฮไลท์':'⚠️ จับคู่ได้ '+r.matched+' จาก '+r.total+' วัน — ดูสาเหตุในผลลัพธ์',r.matched!==r.total)}
-    catch(e){zmsg('คำนวณผิดพลาด: '+e.message,1)}
-    btn.disabled=false;
-  },30);
-}
-$('zGo').onclick=runSolve;
-const listRows=(r,idxs)=>idxs.map(i=>'#'+r.items[i].row+' ('+amtTxt(r.items[i].amt)+')').join(' + ');
-function showResult(r,chk){
-  const all=r.matched===r.total,T=r.rows;
-  const sumT=T.reduce((a,x)=>a+x.t.c,0),sumU=T.reduce((a,x)=>a+(x.sum||0),0);
-  let h='';
-  h+=`<div class="rbanner ${all?'good':'warn'}">${all?'✅ จับคู่ได้ครบ '+r.total+' วันโอน ยอดตรงทุกสตางค์ · ไม่ใช้รายการซ้ำ':'⚠️ จับคู่ได้ '+r.matched+' จาก '+r.total+' วันโอน — ยังไม่ครบ ไม่ควรถือว่ากระทบยอดสำเร็จ'}${chk?'<br><small>โหมดตรวจ: ใช้เฉพาะแถวสีเขียวเป็นกลุ่มตัวเลือก</small>':''}</div>`;
-  if(r.W!==Infinity&&r.W>7)h+=`<p class="sub">หมายเหตุ: ต้องขยายช่วงขายย้อนหลังเป็น ${r.W} วันก่อนวันโอน จึงจับคู่ได้ — ตรวจความสมเหตุสมผลของวันที่ให้ดี</p>`;
-  if(r.W===Infinity)h+=`<p class="sub" style="color:var(--red)">หมายเหตุ: ต้องใช้รายการขายเก่ากว่า 31 วันก่อนวันโอน — ผิดปกติ ควรตรวจสอบรูป/ตัวเลขอีกครั้ง</p>`;
-  r.notes.forEach(n=>{h+=`<p class="sub">ℹ️ ${esc(n)}</p>`});
-  // 1
-  h+='<h3>1) สรุปรายวันโอน</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>วันโอน</th><th class="n">ยอดเป้าหมาย</th><th>สูตร (แถว → ยอด)</th><th class="n">รวมที่คำนวณ</th><th class="n">ส่วนต่าง</th><th>สถานะ</th></tr></thead><tbody>';
-  T.forEach(x=>{
-    if(x.cand)h+=`<tr><td>${dmy(x.t.date)}</td><td class="n">${money(x.t.c)}</td><td style="white-space:normal">${esc(listRows(r,x.idxs))}</td><td class="n">${money(x.sum)}</td><td class="n ok">0.00</td><td class="ok">✅ ตรง${x.ways>1?' <small>(เป็นไปได้ '+x.ways+(x.ways>=6000?'+':'')+' ชุด)</small>':''}</td></tr>`;
-    else{const nr=x.near;h+=`<tr><td>${dmy(x.t.date)}</td><td class="n">${money(x.t.c)}</td><td style="white-space:normal">${nr?'ใกล้สุด: '+esc(listRows(r,nr.idxs)):'—'}</td><td class="n">${nr?money(nr.sum):'-'}</td><td class="n bad">${nr?(nr.diff>0?'+':'')+money(nr.diff):'-'}</td><td class="bad">❌ จับคู่ไม่ได้${nr?(nr.diff<0?'<br><small>ขาดอีก '+money(-nr.diff)+' บาท</small>':'<br><small>เกินมา '+money(nr.diff)+' บาท</small>'):''}</td></tr>`}
-  });
-  h+='</tbody></table></div>';
-  if(!all){
-    const miss=T.filter(x=>!x.cand);
-    h+='<div class="rbanner warn" style="margin-top:8px"><b>วันที่มีปัญหา:</b> '+miss.map(x=>dmy(x.t.date)+' (เป้า '+money(x.t.c)+(x.near?(x.near.diff<0?' · ขาดอย่างน้อย '+money(-x.near.diff):' · เกิน '+money(x.near.diff)):'')+')').join(' · ')+'<br><small>เป็นไปได้ว่าอ่านตัวเลข/วันที่จากรูปผิด, มีรายการขายไม่ครบในรูป, หรือมีแถวที่ไฮไลท์ไว้ผิด — ตรวจตัวเลขในตารางด้านบนแล้วกดคำนวณใหม่ (ระบบคำนวณใหม่จากศูนย์ทุกครั้ง)</small></div>';
-  }
-  // 2
-  const pick=[];T.forEach(x=>{if(x.idxs)x.idxs.forEach(i=>pick.push({i:i,t:x.t}))});pick.sort((a,b)=>r.items[a.i].row-r.items[b.i].row);
-  h+='<h3>2) รายการที่ต้องไฮไลท์ใน Excel <small>(เรียงตามลำดับในไฟล์จากบนลงล่าง)</small></h3>';
-  if(pick.length){
-    h+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>แถวที่</th><th>วันที่ขาย</th><th class="n">ยอด</th><th>จับคู่กับวันโอน</th></tr></thead><tbody>'+pick.map(p=>`<tr><td><b>${r.items[p.i].row}</b></td><td>${dmy(r.items[p.i].date)}</td><td class="n">${money(r.items[p.i].c)}</td><td>${dmy(p.t.date)}</td></tr>`).join('')+'</tbody></table></div>';
-    h+='<div class="toolrow" style="margin-top:8px"><button class="btn btn-secondary" id="zCopyRows">📋 คัดลอกเลขแถว</button><button class="btn btn-secondary" id="zCopyTbl">📋 คัดลอกตาราง (วางใน Excel)</button></div>';
-  }else h+='<p class="sub">ไม่มีรายการที่จับคู่ได้</p>';
-  // 3
-  const rem=r.remaining;
-  h+=`<h3>3) รายการที่เหลือ / ยังไม่ได้กระทบ <small>(ไม่ไฮไลท์ และไม่ถูกเลือก: ${rem.length} แถว รวม ${money(rem.reduce((a,x)=>a+x.c,0))})</small></h3>`;
-  h+=rem.length?'<details><summary>ดูรายการ</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>แถวที่</th><th>วันที่ขาย</th><th class="n">ยอด</th></tr></thead><tbody>'+rem.map(x=>`<tr><td>${x.row}</td><td>${dmy(x.date)}</td><td class="n">${money(x.c)}</td></tr>`).join('')+'</tbody></table></div></details>':'<p class="sub">ไม่เหลือรายการ</p>';
-  // 4
-  h+='<h3>4) สูตรทางเลือกที่เป็นไปได้ <small>(เรียงจากสมเหตุสมผลที่สุดก่อน)</small></h3>';
-  let any=0;
-  T.forEach(x=>{if(x.alts&&x.alts.length){any=1;h+=`<p class="alt"><b>${dmy(x.t.date)}</b> (${money(x.t.c)}):`+x.alts.map((a,n)=>`<br>ทางเลือก ${n+1}: ${esc(listRows(r,a.idxs))}`).join('')+'</p>'}});
-  if(r.alts.length){
-    const mine=T.map(x=>x.idxs?x.idxs.join('.'):'');
-    r.alts.forEach((sl,n)=>{
-      const diff=sl.days.filter((d,k)=>(d.idxs?d.idxs.join('.'):'')!==mine[k]);
-      if(!diff.length||sl.m<r.matched)return;
-      any=1;h+=`<p class="alt"><b>ชุดรวมทุกวันที่ ${n+2}</b> (ตรงทุกสตางค์เท่ากัน · เปลี่ยนเฉพาะวันที่ต่างจากชุดหลัก):`+diff.map(d=>`<br>${dmy(d.t.date)} → ${d.idxs?esc(listRows(r,d.idxs)):'จับคู่ไม่ได้'}`).join('')+'</p>';
-    });
-  }
-  if(!any)h+='<p class="sub">ไม่พบสูตรทางเลือกที่ใช้รายการไม่ชนกับชุดหลัก — ชุดที่แสดงน่าจะเป็นชุดเดียวที่เป็นไปได้ภายใต้เงื่อนไข</p>';
-  // 5
-  h+='<h3>5) สรุปรวม</h3><div class="tbl-wrap"><table class="tbl"><tbody>'+
-    `<tr><td>ยอดโอนรวมทุกวัน</td><td class="n">${money(sumT)}</td></tr>`+
-    `<tr><td>ยอดรวมของรายการที่เลือก</td><td class="n">${money(sumU)}</td></tr>`+
-    `<tr><td>ส่วนต่างรวม</td><td class="n ${sumT===sumU?'ok':'bad'}">${money(sumU-sumT)}</td></tr>`+
-    `<tr><td>จำนวนรายการที่เลือก</td><td class="n">${pick.length} แถว</td></tr>`+
-    `<tr><td>รายการที่ถูกใช้ซ้ำ</td><td class="n ${r.dup?'bad':'ok'}">${r.dup?r.dup+' (ผิดปกติ!)':'ไม่มี ✅'}</td></tr>`+
-    `<tr><td>แถวไฮไลท์ที่ถูกตัดออก (ไม่ใช้)</td><td class="n">${r.ignoredHl.length} แถว</td></tr>`+
-    '</tbody></table></div>';
-  h+='<p class="sub" style="margin-top:8px">⚠️ ผลนี้คือ “ความเป็นไปได้ทางคณิตศาสตร์” ที่ตรงตามกติกา ไม่ใช่การยืนยันจาก Shopee — ก่อนไฮไลท์จริง ให้ตรวจเทียบรายการในไฟล์ Excel อีกครั้ง'+(r.ms?' · คำนวณ '+r.ms+' ms':'')+'</p>';
-  $('zOut').innerHTML=h;$('zOut').scrollIntoView({behavior:'smooth',block:'start'});
-}
-$('adlg').addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||!LAST)return;
-  const r=LAST.r;const pick=[];r.rows.forEach(x=>{if(x.idxs)x.idxs.forEach(i=>pick.push({i:i,t:x.t}))});pick.sort((a,b)=>r.items[a.i].row-r.items[b.i].row);
-  if(b.id==='zCopyRows'||b.id==='zCopyTbl'){
-    const txt=b.id==='zCopyRows'?pick.map(p=>r.items[p.i].row).join(', '):['แถวที่\tวันที่ขาย\tยอด\tวันโอน'].concat(pick.map(p=>[r.items[p.i].row,dmy(r.items[p.i].date),(r.items[p.i].c/100).toFixed(2),dmy(p.t.date)].join('\t'))).join('\n');
-    const ok=await copyText(txt),o=b.textContent;b.textContent=ok?'✅ คัดลอกแล้ว':'⚠️ คัดลอกไม่ได้';setTimeout(()=>{b.textContent=o},2000);
-  }
-});
 </script>
 </body>
 </html>
